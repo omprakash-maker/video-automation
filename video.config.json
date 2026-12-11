@@ -14,8 +14,8 @@
   "voice": {
     "provider": "edge-tts",
     "voiceName": "hi-IN-MadhurNeural",
-    "rate": "+4%",
-    "pitch": "+0Hz"
+    "rate": "-4%",
+    "pitch": "-2Hz"
   },
   "scenes": [
     {
@@ -25,9 +25,11 @@
       "camera": "wide-zoom-in",
       "showFinish": true,
       "showCrowd": false,
+      "rate": "-6%",
+      "pitch": "-3Hz",
       "rabbit": { "x": 300, "toX": 300, "y": 1160, "state": "quiet" },
       "tortoise": { "x": 580, "toX": 730, "y": 1230, "state": "celebrating" },
-      "narration": "सबने कछुए की जीत देखी… लेकिन किसी ने ये नहीं देखा कि खरगोश उस दिन अचानक चुप क्यों हो गया।"
+      "narration": "सबने कछुए की जीत देखी… लेकिन किसी ने ये नहीं देखा, कि खरगोश उस दिन अचानक चुप क्यों हो गया।"
     },
     {
       "id": "rt2",
@@ -36,9 +38,11 @@
       "camera": "crowd-pan",
       "showFinish": true,
       "showCrowd": true,
+      "rate": "+2%",
+      "pitch": "+2Hz",
       "rabbit": { "x": 210, "toX": 210, "y": 1170, "state": "quiet" },
       "tortoise": { "x": 560, "toX": 650, "y": 1225, "state": "celebrating" },
-      "narration": "दौड़ खत्म हो चुकी थी। कछुआ जीत गया था और पूरा जंगल उसकी तारीफ कर रहा था।"
+      "narration": "दौड़ खत्म हो चुकी थी। कछुआ जीत गया था, और पूरा जंगल उसकी तारीफ कर रहा था!"
     },
     {
       "id": "rt3",
@@ -47,9 +51,11 @@
       "camera": "closeup-left",
       "showFinish": true,
       "showCrowd": false,
+      "rate": "-5%",
+      "pitch": "-2Hz",
       "rabbit": { "x": 340, "toX": 360, "y": 1150, "state": "quiet" },
       "tortoise": { "x": 740, "toX": 740, "y": 1230, "state": "smiling" },
-      "narration": "लेकिन खरगोश जीत की लकीर के पास खड़ा होकर बस कछुए को देख रहा था।"
+      "narration": "लेकिन खरगोश, जीत की लकीर के पास खड़ा होकर, बस कछुए को देख रहा था।"
     },
     {
       "id": "rt4",
@@ -58,6 +64,8 @@
       "camera": "two-shot",
       "showFinish": false,
       "showCrowd": false,
+      "rate": "-7%",
+      "pitch": "+4Hz",
       "rabbit": { "x": 310, "toX": 400, "y": 1155, "state": "asking" },
       "tortoise": { "x": 710, "toX": 690, "y": 1220, "state": "listening" },
       "bubble": { "text": "आज तुम क्यों जीते?", "x": 400, "y": 890 },
@@ -70,6 +78,8 @@
       "camera": "closeup-right",
       "showFinish": false,
       "showCrowd": false,
+      "rate": "-8%",
+      "pitch": "-5Hz",
       "rabbit": { "x": 350, "toX": 350, "y": 1160, "state": "quiet" },
       "tortoise": { "x": 690, "toX": 690, "y": 1220, "state": "smiling" },
       "bubble": { "text": "क्योंकि मैं रुका नहीं!", "x": 680, "y": 1000 },
@@ -82,10 +92,12 @@
       "camera": "closeup-left",
       "showFinish": false,
       "showCrowd": false,
+      "rate": "-4%",
+      "pitch": "+2Hz",
       "rabbit": { "x": 390, "toX": 410, "y": 1150, "state": "nodding" },
       "tortoise": { "x": 710, "toX": 710, "y": 1220, "state": "listening" },
       "bubble": { "text": "अपनी रफ्तार खुद तय की!", "x": 410, "y": 890 },
-      "narration": "खरगोश ने सिर हिलाया और कहा, \"नहीं… आज तुम इसलिए जीते क्योंकि तुमने कभी दूसरों को देखकर अपनी रफ्तार तय ही नहीं की।\""
+      "narration": "खरगोश ने सिर हिलाया और कहा, \"नहीं… आज तुम इसलिए जीते, क्योंकि तुमने कभी दूसरों को देखकर, अपनी रफ्तार तय ही नहीं की।\""
     },
     {
       "id": "rt7",
@@ -94,9 +106,11 @@
       "camera": "closeup-right",
       "showFinish": false,
       "showCrowd": false,
+      "rate": "-10%",
+      "pitch": "-4Hz",
       "rabbit": { "x": 350, "toX": 350, "y": 1160, "state": "quiet" },
       "tortoise": { "x": 690, "toX": 690, "y": 1220, "state": "surprised" },
-      "narration": "ये सुनकर कछुआ भी चुप हो गया।"
+      "narration": "ये सुनकर, कछुआ भी चुप हो गया।"
     },
     {
       "id": "rt8",
@@ -106,9 +120,11 @@
       "showFinish": false,
       "showCrowd": false,
       "raceTrack": true,
+      "rate": "-5%",
+      "pitch": "-3Hz",
       "rabbit": { "x": 160, "toX": 820, "y": 1150, "state": "running" },
       "tortoise": { "x": 120, "toX": 300, "y": 1225, "state": "walking" },
-      "narration": "क्योंकि दौड़ के दौरान खरगोश ने एक ऐसी बात समझी थी, जो शायद जंगल का कोई जानवर नहीं समझ पाया था।"
+      "narration": "क्योंकि दौड़ के दौरान, खरगोश ने एक ऐसी बात समझी थी, जो शायद जंगल का कोई जानवर नहीं समझ पाया था।"
     },
     {
       "id": "rt9",
@@ -117,9 +133,11 @@
       "camera": "crowd-pan",
       "showFinish": true,
       "showCrowd": true,
+      "rate": "-4%",
+      "pitch": "+0Hz",
       "rabbit": { "x": 270, "toX": 310, "y": 1160, "state": "reflective" },
       "tortoise": { "x": 710, "toX": 730, "y": 1225, "state": "celebrating" },
-      "narration": "सब कछुए की जीत का जश्न मना रहे थे… लेकिन खरगोश पहली बार अपनी हार से कुछ सीख रहा था।"
+      "narration": "सब कछुए की जीत का जश्न मना रहे थे… लेकिन खरगोश, पहली बार अपनी हार से कुछ सीख रहा था।"
     },
     {
       "id": "rt10",
@@ -129,9 +147,11 @@
       "showFinish": false,
       "showCrowd": false,
       "isMoralEnd": true,
+      "rate": "-8%",
+      "pitch": "-3Hz",
       "rabbit": { "x": 350, "toX": 430, "y": 1160, "state": "reflective" },
       "tortoise": { "x": 730, "toX": 650, "y": 1220, "state": "smiling" },
-      "narration": "क्योंकि कभी-कभी मंज़िल तक पहुँचने से ज़्यादा जरूरी होता है ये समझना कि हम दौड़ क्यों रहे हैं।"
+      "narration": "क्योंकि कभी-कभी, मंज़िल तक पहुँचने से ज़्यादा जरूरी होता है, ये समझना कि हम दौड़ क्यों रहे हैं।"
     }
   ]
 }
