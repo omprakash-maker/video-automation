@@ -1,0 +1,256 @@
+import React from 'react';
+import {
+  AbsoluteFill,
+  Audio,
+  Sequence,
+  interpolate,
+  spring,
+  staticFile,
+  useCurrentFrame,
+  useVideoConfig,
+} from 'remotion';
+import { TransitionSeries, springTiming } from '@remotion/transitions';
+import { slide } from '@remotion/transitions/slide';
+import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari';
+
+import { RabbitState, SceneItem, TimelineData, TortoiseState } from '../types';
+import { Captions } from '../components/Captions';
+import { ForestStage } from './ForestStage';
+import { BirdPuppet, DeerPuppet, FinishLine, RabbitPuppet, TortoisePuppet } from './Characters';
+
+loadFont('normal', {
+  weights: ['400', '700'],
+  subsets: ['devanagari', 'latin'],
+});
+
+const SpeechBubble: React.FC<{ text: string; x: number; y: number }> = ({ text, x, y }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const s = spring({ frame, fps, config: { damping: 12, stiffness: 220 } });
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: x,
+        top: y,
+        transform: `translate(-50%, -50%) scale(${s})`,
+        backgroundColor: '#FFFFFF',
+        color: '#0F172A',
+        padding: '16px 28px',
+        borderRadius: 24,
+        border: '4px solid #0F172A',
+        fontSize: 34,
+        fontWeight: 700,
+        boxShadow: '0 12px 28px rgba(0,0,0,0.35)',
+        whiteSpace: 'nowrap',
+      }}
+    >
+      {text}
+    </div>
+  );
+};
+
+const resolveCamera = (camera: string | undefined, frame: number, dur: number) => {
+  switch (camera) {
+    case 'wide-zoom-in':
+      return { scale: interpolate(frame, [0, dur], [1.0, 1.12]), x: 0, y: 0 };
+    case 'wide-zoom-out':
+      return { scale: interpolate(frame, [0, dur], [1.1, 1.0]), x: 0, y: 0 };
+    case 'closeup-left':
+      return { scale: interpolate(frame, [0, dur], [1.15, 1.26]), x: 130, y: -30 };
+    case 'closeup-right':
+      return { scale: interpolate(frame, [0, dur], [1.12, 1.24]), x: -130, y: -25 };
+    case 'crowd-pan':
+      return { scale: 1.06, x: interpolate(frame, [0, dur], [-28, 28]), y: 0 };
+    case 'race-track':
+      return { scale: 1.08, x: interpolate(frame, [0, dur], [40, -40]), y: 0 };
+    default:
+      return { scale: interpolate(frame, [0, dur], [1.02, 1.08]), x: 0, y: 0 };
+  }
+};
+
+const StoryScene: React.FC<{
+  scene: SceneItem;
+  isFirst: boolean;
+  storyTitle: string;
+  brandHandle: string;
+}> = ({ scene, isFirst, storyTitle, brandHandle }) => {
+  const frame = useCurrentFrame();
+  const dur = Math.max(scene.durationInFrames, 30);
+  const cam = resolveCamera(scene.camera, frame, dur);
+
+  const rab = scene.rabbit || { x: 340, y: 1160, state: 'quiet' };
+  const tor = scene.tortoise || { x: 700, y: 1220, state: 'smiling' };
+
+  const rabbitX = interpolate(frame, [0, dur], [rab.x, rab.toX ?? rab.x]);
+  const tortoiseX = interpolate(frame, [0, dur], [tor.x, tor.toX ?? tor.x]);
+
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#031114', overflow: 'hidden', fontFamily }}>
+      {!isFirst && (
+        <Sequence from={0} durationInFrames={12}>
+          <Audio src={staticFile('sfx/whoosh.wav')} volume={0.28} />
+        </Sequence>
+      )}
+      {scene.isMoralEnd && (
+        <Sequence from={2} durationInFrames={20}>
+          <Audio src={staticFile('sfx/ding.wav')} volume={0.35} />
+        </Sequence>
+      )}
+      {scene.audioFile ? <Audio src={staticFile(scene.audioFile)} /> : null}
+
+      <ForestStage
+        mood={scene.mood || 'sunny'}
+        cameraScale={cam.scale}
+        cameraX={cam.x}
+        cameraY={cam.y}
+        raceTrack={Boolean(scene.raceTrack)}
+      >
+        {scene.showFinish ? <FinishLine x={540} y={1220} /> : null}
+        {scene.showCrowd ? (
+          <>
+            <DeerPuppet x={890} y={1180} scale={0.95} />
+            <BirdPuppet x={240} y={760} color="#38BDF8" />
+            <BirdPuppet x={820} y={720} color="#F472B6" />
+          </>
+        ) : null}
+        <RabbitPuppet x={rabbitX} y={rab.y} state={rab.state as RabbitState} />
+        <TortoisePuppet x={tortoiseX} y={tor.y} state={tor.state as TortoiseState} />
+      </ForestStage>
+
+      {scene.bubble ? (
+        <SpeechBubble text={scene.bubble.text} x={scene.bubble.x} y={scene.bubble.y} />
+      ) : null}
+
+      {isFirst && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 110,
+            left: 60,
+            right: 60,
+            backgroundColor: 'rgba(3, 17, 20, 0.78)',
+            border: '3px solid #FBBF24',
+            borderRadius: 28,
+            padding: '20px 28px',
+            textAlign: 'center',
+            boxShadow: '0 20px 50px rgba(0,0,0,0.45)',
+          }}
+        >
+          <div style={{ color: '#FBBF24', fontSize: 26, fontWeight: 700, letterSpacing: 2 }}>
+            {brandHandle} कहानियाँ
+          </div>
+          <div style={{ color: '#FFFFFF', fontSize: 48, fontWeight: 700, marginTop: 6 }}>
+            {storyTitle}
+          </div>
+        </div>
+      )}
+
+      {scene.isMoralEnd && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 120,
+            left: 60,
+            right: 60,
+            backgroundColor: 'rgba(3, 17, 20, 0.86)',
+            border: '3px solid #2DD4BF',
+            borderRadius: 28,
+            padding: '24px 28px',
+            textAlign: 'center',
+            boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+          }}
+        >
+          <div style={{ color: '#2DD4BF', fontSize: 28, fontWeight: 700 }}>
+            {brandHandle} कहानियाँ · सीख
+          </div>
+          <div style={{ color: '#FDE047', fontSize: 40, fontWeight: 700, marginTop: 8 }}>
+            मंज़िल से ज़्यादा ज़रूरी है:
+          </div>
+          <div style={{ color: '#F8FAFC', fontSize: 28, marginTop: 10, lineHeight: 1.4 }}>
+            यह समझना कि हम दौड़ क्यों रहे हैं।
+          </div>
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
+
+export const StoryVideo: React.FC<{ timeline: TimelineData }> = ({ timeline }) => {
+  const transitionFrames = timeline.transitionFrames || 8;
+  const brandHandle = timeline.meta?.brandHandle || '@OPG';
+  const storyTitle = timeline.meta?.title || 'कहानी';
+
+  return (
+    <AbsoluteFill style={{ fontFamily }}>
+      <Audio src={staticFile('sfx/bgm.wav')} loop volume={0.14} />
+
+      <TransitionSeries>
+        {timeline.scenes.map((scene, index) => {
+          const isLast = index === timeline.scenes.length - 1;
+          return (
+            <React.Fragment key={scene.id || index}>
+              <TransitionSeries.Sequence durationInFrames={scene.durationInFrames}>
+                <StoryScene
+                  scene={scene}
+                  isFirst={index === 0}
+                  storyTitle={storyTitle}
+                  brandHandle={brandHandle}
+                />
+              </TransitionSeries.Sequence>
+              {!isLast && (
+                <TransitionSeries.Transition
+                  presentation={slide({ direction: 'from-right' })}
+                  timing={springTiming({
+                    config: { damping: 20, stiffness: 260 },
+                    durationInFrames: transitionFrames,
+                  })}
+                />
+              )}
+            </React.Fragment>
+          );
+        })}
+      </TransitionSeries>
+
+      <div
+        style={{
+          position: 'absolute',
+          top: 40,
+          right: 40,
+          padding: '8px 20px',
+          borderRadius: 999,
+          backgroundColor: 'rgba(3, 17, 20, 0.72)',
+          border: '1.5px solid #F59E0B',
+          color: '#FDE047',
+          fontSize: 24,
+          fontWeight: 700,
+        }}
+      >
+        {brandHandle}
+      </div>
+
+      <TransitionSeries>
+        {timeline.scenes.map((scene, index) => {
+          const isLast = index === timeline.scenes.length - 1;
+          return (
+            <React.Fragment key={`cap-${scene.id || index}`}>
+              <TransitionSeries.Sequence durationInFrames={scene.durationInFrames}>
+                <Captions words={scene.words || []} theme={timeline.theme} />
+              </TransitionSeries.Sequence>
+              {!isLast && (
+                <TransitionSeries.Transition
+                  presentation={slide({ direction: 'from-right' })}
+                  timing={springTiming({
+                    config: { damping: 20, stiffness: 260 },
+                    durationInFrames: transitionFrames,
+                  })}
+                />
+              )}
+            </React.Fragment>
+          );
+        })}
+      </TransitionSeries>
+    </AbsoluteFill>
+  );
+};

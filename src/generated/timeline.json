@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "title": "खरगोश की चुप्पी",
+    "brandHandle": "@OPG",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920
+  },
+  "transitionFrames": 8,
+  "scenes": [
+    {
+      "id": "rt1",
+      "title": "खरगोश की चुप्पी",
+      "narration": "सबने कछुए की जीत देखी",
+      "audioFile": "audio/rt1.mp3",
+      "durationMs": 2000,
+      "durationInFrames": 74,
+      "words": []
+    }
+  ]
+}
