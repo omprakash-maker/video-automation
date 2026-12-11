@@ -47,9 +47,12 @@ async def synthesize_scene(scene: dict, voice_cfg: dict, fps: int) -> dict:
     tts_text = clean_narration_for_tts(raw_text) or scene.get("title", "कहानी")
     out_mp3 = AUDIO_DIR / f"{scene_id}.mp3"
 
-    voice_name = voice_cfg.get("voiceName", "hi-IN-MadhurNeural")
-    rate = voice_cfg.get("rate", "+4%")
-    pitch = voice_cfg.get("pitch", "+0Hz")
+    voice_name = scene.get("voiceName") or voice_cfg.get("voiceName", "hi-IN-MadhurNeural")
+    rate = scene.get("rate") or voice_cfg.get("rate", "-3%")
+    pitch = scene.get("pitch") or voice_cfg.get("pitch", "-2Hz")
+
+    # Convert ellipsis into natural comma/period pauses for expressive pacing
+    tts_text = tts_text.replace("…", ", ").replace("...", ", ")
 
     communicate = edge_tts.Communicate(tts_text, voice=voice_name, rate=rate, pitch=pitch)
     word_events: list[dict] = []
