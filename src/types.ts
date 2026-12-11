@@ -4,9 +4,10 @@ export interface WordTiming {
   endMs: number;
 }
 
-export type MoodKind = 'sunny' | 'golden' | 'tense' | 'night';
+export type MoodKind = 'sunny' | 'golden' | 'tense' | 'night' | 'drought';
 export type RabbitState = 'quiet' | 'asking' | 'nodding' | 'reflective' | 'running';
 export type TortoiseState = 'celebrating' | 'smiling' | 'listening' | 'surprised' | 'walking';
+export type CrowState = 'thirsty' | 'flying' | 'pebble' | 'peering' | 'stick' | 'wise';
 
 export interface CharacterPlacement {
   x: number;
@@ -31,6 +32,15 @@ export interface SceneItem {
   isMoralEnd?: boolean;
   rabbit?: CharacterPlacement;
   tortoise?: CharacterPlacement;
+  crow?: CharacterPlacement;
+  pot?: {
+    waterLevel: number;
+    pebbles?: number;
+    showStick?: boolean;
+    stickProgress?: number;
+    birdInside?: boolean;
+    birdOutside?: boolean;
+  };
   bubble?: {
     text: string;
     x: number;
@@ -48,6 +58,8 @@ export interface TimelineData {
   meta: {
     title: string;
     brandHandle: string;
+    moralHeading?: string;
+    moralText?: string;
     fps: number;
     width: number;
     height: number;

@@ -51,6 +51,15 @@ const PALETTES: Record<
     ground: '#065F46',
     path: '#78350F',
   },
+  drought: {
+    skyTop: '#B45309',
+    skyBottom: '#FDE68A',
+    sun: '#FEF08A',
+    hillFar: '#92400E',
+    hillNear: '#78350F',
+    ground: '#A16207',
+    path: '#CA8A04',
+  },
 };
 
 export const ForestStage: React.FC<ForestStageProps> = ({

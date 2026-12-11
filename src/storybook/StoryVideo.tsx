@@ -13,10 +13,11 @@ import { TransitionSeries, springTiming } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari';
 
-import { RabbitState, SceneItem, TimelineData, TortoiseState } from '../types';
+import { CrowState, RabbitState, SceneItem, TimelineData, TortoiseState } from '../types';
 import { Captions } from '../components/Captions';
 import { ForestStage } from './ForestStage';
 import { BirdPuppet, DeerPuppet, FinishLine, RabbitPuppet, TortoisePuppet } from './Characters';
+import { ClayPot, CrowPuppet, RescuedBird } from './CrowProps';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -75,16 +76,25 @@ const StoryScene: React.FC<{
   isFirst: boolean;
   storyTitle: string;
   brandHandle: string;
-}> = ({ scene, isFirst, storyTitle, brandHandle }) => {
+  moralHeading?: string;
+  moralText?: string;
+}> = ({ scene, isFirst, storyTitle, brandHandle, moralHeading, moralText }) => {
   const frame = useCurrentFrame();
   const dur = Math.max(scene.durationInFrames, 30);
   const cam = resolveCamera(scene.camera, frame, dur);
 
   const rab = scene.rabbit || { x: 340, y: 1160, state: 'quiet' };
   const tor = scene.tortoise || { x: 700, y: 1220, state: 'smiling' };
+  const crow = scene.crow;
 
   const rabbitX = interpolate(frame, [0, dur], [rab.x, rab.toX ?? rab.x]);
   const tortoiseX = interpolate(frame, [0, dur], [tor.x, tor.toX ?? tor.x]);
+  const crowX = crow ? interpolate(frame, [0, dur], [crow.x, crow.toX ?? crow.x]) : 360;
+  const isCrowScene = Boolean(crow || scene.pot);
+  const stickProgress =
+    scene.pot?.showStick && scene.pot?.stickProgress === undefined
+      ? interpolate(frame, [0, dur], [0.1, 0.95])
+      : (scene.pot?.stickProgress ?? 0);
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#031114', overflow: 'hidden', fontFamily }}>
@@ -107,16 +117,36 @@ const StoryScene: React.FC<{
         cameraY={cam.y}
         raceTrack={Boolean(scene.raceTrack)}
       >
-        {scene.showFinish ? <FinishLine x={540} y={1220} /> : null}
-        {scene.showCrowd ? (
+        {isCrowScene ? (
           <>
-            <DeerPuppet x={890} y={1180} scale={0.95} />
-            <BirdPuppet x={240} y={760} color="#38BDF8" />
-            <BirdPuppet x={820} y={720} color="#F472B6" />
+            {scene.pot ? (
+              <ClayPot
+                x={640}
+                y={1210}
+                waterLevel={scene.pot.waterLevel}
+                pebbles={scene.pot.pebbles}
+                showStick={scene.pot.showStick}
+                stickProgress={stickProgress}
+                birdInside={scene.pot.birdInside}
+              />
+            ) : null}
+            {scene.pot?.birdOutside ? <RescuedBird x={820} y={1180} /> : null}
+            {crow ? <CrowPuppet x={crowX} y={crow.y} state={crow.state as CrowState} /> : null}
           </>
-        ) : null}
-        <RabbitPuppet x={rabbitX} y={rab.y} state={rab.state as RabbitState} />
-        <TortoisePuppet x={tortoiseX} y={tor.y} state={tor.state as TortoiseState} />
+        ) : (
+          <>
+            {scene.showFinish ? <FinishLine x={540} y={1220} /> : null}
+            {scene.showCrowd ? (
+              <>
+                <DeerPuppet x={890} y={1180} scale={0.95} />
+                <BirdPuppet x={240} y={760} color="#38BDF8" />
+                <BirdPuppet x={820} y={720} color="#F472B6" />
+              </>
+            ) : null}
+            <RabbitPuppet x={rabbitX} y={rab.y} state={rab.state as RabbitState} />
+            <TortoisePuppet x={tortoiseX} y={tor.y} state={tor.state as TortoiseState} />
+          </>
+        )}
       </ForestStage>
 
       {scene.bubble ? (
@@ -166,10 +196,10 @@ const StoryScene: React.FC<{
             {brandHandle} कहानियाँ · सीख
           </div>
           <div style={{ color: '#FDE047', fontSize: 40, fontWeight: 700, marginTop: 8 }}>
-            मंज़िल से ज़्यादा ज़रूरी है:
+            {moralHeading || 'कहानी की सीख:'}
           </div>
           <div style={{ color: '#F8FAFC', fontSize: 28, marginTop: 10, lineHeight: 1.4 }}>
-            यह समझना कि हम दौड़ क्यों रहे हैं।
+            {moralText || 'मंज़िल से ज़्यादा ज़रूरी है समझ।'}
           </div>
         </div>
       )}
@@ -181,6 +211,8 @@ export const StoryVideo: React.FC<{ timeline: TimelineData }> = ({ timeline }) =
   const transitionFrames = timeline.transitionFrames || 8;
   const brandHandle = timeline.meta?.brandHandle || '@OPG';
   const storyTitle = timeline.meta?.title || 'कहानी';
+  const moralHeading = timeline.meta?.moralHeading;
+  const moralText = timeline.meta?.moralText;
 
   return (
     <AbsoluteFill style={{ fontFamily }}>
@@ -197,6 +229,8 @@ export const StoryVideo: React.FC<{ timeline: TimelineData }> = ({ timeline }) =
                   isFirst={index === 0}
                   storyTitle={storyTitle}
                   brandHandle={brandHandle}
+                  moralHeading={moralHeading}
+                  moralText={moralText}
                 />
               </TransitionSeries.Sequence>
               {!isLast && (
