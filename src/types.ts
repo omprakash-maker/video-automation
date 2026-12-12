@@ -9,6 +9,9 @@ export type RabbitState = 'quiet' | 'asking' | 'nodding' | 'reflective' | 'runni
 export type TortoiseState = 'celebrating' | 'smiling' | 'listening' | 'surprised' | 'walking';
 export type ParrotState = 'happy' | 'clipping' | 'devoted' | 'shocked' | 'falling' | 'shouting';
 export type MynaState = 'calm' | 'worried' | 'flying' | 'carrying' | 'motherly' | 'solemn';
+export type RiverTurtleState = 'swimming' | 'shocked' | 'motionless' | 'peeking' | 'wise-talking';
+export type ScorpionState = 'riding' | 'stinging' | 'panicked' | 'regretful' | 'shocked' | 'humble';
+export type RiverHunterState = 'aiming' | 'leaving';
 export type CrowState =
   | 'thirsty'
   | 'flying'
@@ -73,6 +76,30 @@ export interface SceneItem {
     branchBroken?: boolean;
     showRipples?: boolean;
   };
+  riverTurtle?: {
+    x: number;
+    toX?: number;
+    y: number;
+    toY?: number;
+    state: string;
+    flip?: boolean;
+  };
+  scorpion?: {
+    x: number;
+    toX?: number;
+    y: number;
+    toY?: number;
+    state: string;
+    flip?: boolean;
+  };
+  riverHunter?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+  };
+  riverRock?: boolean;
+  stingFlash?: boolean;
   rabbit?: CharacterPlacement;
   tortoise?: CharacterPlacement;
   crow?: CharacterPlacement;

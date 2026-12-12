@@ -13,7 +13,19 @@ import { TransitionSeries, springTiming } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari';
 
-import { CrowState, FoxState, MynaState, ParrotState, RabbitState, SceneItem, TimelineData, TortoiseState } from '../types';
+import {
+  CrowState,
+  FoxState,
+  MynaState,
+  ParrotState,
+  RabbitState,
+  RiverHunterState,
+  RiverTurtleState,
+  SceneItem,
+  ScorpionState,
+  TimelineData,
+  TortoiseState,
+} from '../types';
 import { Captions } from '../components/Captions';
 import { ForestStage } from './ForestStage';
 import { BirdPuppet, DeerPuppet, FinishLine, RabbitPuppet, TortoisePuppet } from './Characters';
@@ -27,6 +39,12 @@ import {
   TreeBranch,
 } from './FoxAndCrowStory';
 import { HomeTree, MynaPuppet, ParrotPuppet } from './ParrotAndMyna';
+import {
+  RiverHunterPuppet,
+  RiverRock,
+  RiverTurtlePuppet,
+  ScorpionPuppet,
+} from './TurtleAndScorpion';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -89,6 +107,14 @@ const resolveCamera = (camera: string | undefined, frame: number, dur: number) =
       return { scale: interpolate(frame, [0, dur], [1.0, 1.1]), x: 0, y: -90, rotate: 0 };
     case 'sky-flight':
       return { scale: interpolate(frame, [0, dur], [1.05, 1.15]), x: interpolate(frame, [0, dur], [30, -45]), y: 160, rotate: 0 };
+    case 'river-wide':
+      return { scale: interpolate(frame, [0, dur], [1.0, 1.1]), x: 0, y: -110, rotate: 0 };
+    case 'turtle-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.35, 1.5]), x: 105, y: -290, rotate: 0 };
+    case 'scorpion-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.35, 1.52]), x: -135, y: -290, rotate: 0 };
+    case 'bank-hunter-reveal':
+      return { scale: interpolate(frame, [0, dur], [1.06, 1.24]), x: -95, y: -145, rotate: -1 };
     case 'suspense-reveal':
       return { scale: interpolate(frame, [0, dur], [1.05, 1.26]), x: -45, y: -40, rotate: interpolate(frame, [0, dur], [0, -1.5]) };
     case 'crowd-pan':
@@ -133,9 +159,19 @@ const StoryScene: React.FC<{
   const mynaX = myna ? interpolate(frame, [0, dur], [myna.x, myna.toX ?? myna.x]) : 460;
   const mynaY = myna ? interpolate(frame, [0, dur], [myna.y, myna.toY ?? myna.y]) : 770;
 
-  const isParrotMynaScene = Boolean(parrot || myna || scene.tree);
-  const isFoxScene = !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
-  const isCrowPotScene = !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
+  const rTurtle = scene.riverTurtle;
+  const scorp = scene.scorpion;
+  const rHunter = scene.riverHunter;
+  const rTurtleX = rTurtle ? interpolate(frame, [0, dur], [rTurtle.x, rTurtle.toX ?? rTurtle.x]) : 420;
+  const rTurtleY = rTurtle ? interpolate(frame, [0, dur], [rTurtle.y, rTurtle.toY ?? rTurtle.y]) : 1440;
+  const scorpX = scorp ? interpolate(frame, [0, dur], [scorp.x, scorp.toX ?? scorp.x]) : 420;
+  const scorpY = scorp ? interpolate(frame, [0, dur], [scorp.y, scorp.toY ?? scorp.y]) : 1355;
+  const rHunterX = rHunter ? interpolate(frame, [0, dur], [rHunter.x, rHunter.toX ?? rHunter.x]) : 880;
+
+  const isTurtleScorpionScene = Boolean(rTurtle || scorp || rHunter);
+  const isParrotMynaScene = !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
+  const isFoxScene = !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
+  const isCrowPotScene = !isTurtleScorpionScene && !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
   const stickProgress =
     scene.pot?.showStick && scene.pot?.stickProgress === undefined
       ? interpolate(frame, [0, dur], [0.1, 0.95])
@@ -166,7 +202,35 @@ const StoryScene: React.FC<{
         storm={Boolean(scene.storm)}
         suspense={scene.suspense || 0}
       >
-        {isParrotMynaScene ? (
+        {isTurtleScorpionScene ? (
+          <>
+            {scene.riverRock ? <RiverRock x={785} y={1450} /> : null}
+            {rHunter ? (
+              <RiverHunterPuppet
+                x={rHunterX}
+                y={rHunter.y}
+                state={rHunter.state as RiverHunterState}
+              />
+            ) : null}
+            {rTurtle ? (
+              <RiverTurtlePuppet
+                x={rTurtleX}
+                y={rTurtleY}
+                flip={rTurtle.flip ?? false}
+                state={rTurtle.state as RiverTurtleState}
+              />
+            ) : null}
+            {scorp ? (
+              <ScorpionPuppet
+                x={scorpX}
+                y={scorpY}
+                flip={scorp.flip ?? false}
+                state={scorp.state as ScorpionState}
+                stingFlash={Boolean(scene.stingFlash)}
+              />
+            ) : null}
+          </>
+        ) : isParrotMynaScene ? (
           <>
             <HomeTree
               storm={Boolean(scene.storm)}
