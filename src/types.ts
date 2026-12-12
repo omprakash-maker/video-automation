@@ -7,13 +7,27 @@ export interface WordTiming {
 export type MoodKind = 'sunny' | 'golden' | 'tense' | 'night' | 'drought';
 export type RabbitState = 'quiet' | 'asking' | 'nodding' | 'reflective' | 'running';
 export type TortoiseState = 'celebrating' | 'smiling' | 'listening' | 'surprised' | 'walking';
-export type CrowState = 'thirsty' | 'flying' | 'pebble' | 'peering' | 'stick' | 'wise';
+export type CrowState =
+  | 'thirsty'
+  | 'flying'
+  | 'pebble'
+  | 'peering'
+  | 'stick'
+  | 'wise'
+  | 'angry-caw'
+  | 'confronting'
+  | 'looking-back'
+  | 'shocked'
+  | 'realized'
+  | 'grateful';
+export type FoxState = 'snatching' | 'fleeing' | 'hiding' | 'calm' | 'pointing' | 'kind';
 
 export interface CharacterPlacement {
   x: number;
   toX?: number;
   y: number;
   state: string;
+  flip?: boolean;
 }
 
 export interface SceneItem {
@@ -33,6 +47,12 @@ export interface SceneItem {
   rabbit?: CharacterPlacement;
   tortoise?: CharacterPlacement;
   crow?: CharacterPlacement;
+  fox?: CharacterPlacement;
+  roti?: { x: number; toX?: number; y: number; toY?: number; scale?: number };
+  bush?: boolean;
+  branch?: boolean;
+  hunter?: boolean;
+  suspense?: number;
   pot?: {
     waterLevel: number;
     pebbles?: number;

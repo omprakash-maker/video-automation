@@ -13,11 +13,19 @@ import { TransitionSeries, springTiming } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari';
 
-import { CrowState, RabbitState, SceneItem, TimelineData, TortoiseState } from '../types';
+import { CrowState, FoxState, RabbitState, SceneItem, TimelineData, TortoiseState } from '../types';
 import { Captions } from '../components/Captions';
 import { ForestStage } from './ForestStage';
 import { BirdPuppet, DeerPuppet, FinishLine, RabbitPuppet, TortoisePuppet } from './Characters';
 import { ClayPot, CrowPuppet, RescuedBird } from './CrowProps';
+import {
+  BerryBush,
+  ExpressiveCrowPuppet,
+  FoxPuppet,
+  HunterWithNet,
+  RotiProp,
+  TreeBranch,
+} from './FoxAndCrowStory';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -55,19 +63,27 @@ const SpeechBubble: React.FC<{ text: string; x: number; y: number }> = ({ text, 
 const resolveCamera = (camera: string | undefined, frame: number, dur: number) => {
   switch (camera) {
     case 'wide-zoom-in':
-      return { scale: interpolate(frame, [0, dur], [1.0, 1.12]), x: 0, y: 0 };
+      return { scale: interpolate(frame, [0, dur], [1.0, 1.12]), x: 0, y: 0, rotate: 0 };
     case 'wide-zoom-out':
-      return { scale: interpolate(frame, [0, dur], [1.1, 1.0]), x: 0, y: 0 };
+      return { scale: interpolate(frame, [0, dur], [1.14, 1.0]), x: 0, y: 0, rotate: 0 };
     case 'closeup-left':
-      return { scale: interpolate(frame, [0, dur], [1.15, 1.26]), x: 130, y: -30 };
+      return { scale: interpolate(frame, [0, dur], [1.16, 1.28]), x: 135, y: -35, rotate: 0 };
     case 'closeup-right':
-      return { scale: interpolate(frame, [0, dur], [1.12, 1.24]), x: -130, y: -25 };
+      return { scale: interpolate(frame, [0, dur], [1.15, 1.28]), x: -135, y: -30, rotate: 0 };
+    case 'low-angle-bush':
+      return { scale: interpolate(frame, [0, dur], [1.1, 1.22]), x: -50, y: -65, rotate: 0 };
+    case 'branch-high':
+      return { scale: interpolate(frame, [0, dur], [1.12, 1.24]), x: 90, y: 180, rotate: -1.2 };
+    case 'suspense-reveal':
+      return { scale: interpolate(frame, [0, dur], [1.05, 1.26]), x: -45, y: -40, rotate: interpolate(frame, [0, dur], [0, -1.5]) };
     case 'crowd-pan':
-      return { scale: 1.06, x: interpolate(frame, [0, dur], [-28, 28]), y: 0 };
+      return { scale: 1.06, x: interpolate(frame, [0, dur], [-36, 36]), y: 0, rotate: 0 };
+    case 'action-pan-right':
+      return { scale: 1.08, x: interpolate(frame, [0, dur], [55, -55]), y: 0, rotate: 0 };
     case 'race-track':
-      return { scale: 1.08, x: interpolate(frame, [0, dur], [40, -40]), y: 0 };
+      return { scale: 1.08, x: interpolate(frame, [0, dur], [40, -40]), y: 0, rotate: 0 };
     default:
-      return { scale: interpolate(frame, [0, dur], [1.02, 1.08]), x: 0, y: 0 };
+      return { scale: interpolate(frame, [0, dur], [1.02, 1.09]), x: 0, y: 0, rotate: 0 };
   }
 };
 
@@ -86,11 +102,17 @@ const StoryScene: React.FC<{
   const rab = scene.rabbit || { x: 340, y: 1160, state: 'quiet' };
   const tor = scene.tortoise || { x: 700, y: 1220, state: 'smiling' };
   const crow = scene.crow;
+  const fox = scene.fox;
 
   const rabbitX = interpolate(frame, [0, dur], [rab.x, rab.toX ?? rab.x]);
   const tortoiseX = interpolate(frame, [0, dur], [tor.x, tor.toX ?? tor.x]);
   const crowX = crow ? interpolate(frame, [0, dur], [crow.x, crow.toX ?? crow.x]) : 360;
-  const isCrowScene = Boolean(crow || scene.pot);
+  const foxX = fox ? interpolate(frame, [0, dur], [fox.x, fox.toX ?? fox.x]) : 700;
+  const rotiX = scene.roti ? interpolate(frame, [0, dur], [scene.roti.x, scene.roti.toX ?? scene.roti.x]) : 0;
+  const rotiY = scene.roti ? interpolate(frame, [0, dur], [scene.roti.y, scene.roti.toY ?? scene.roti.y]) : 0;
+
+  const isFoxScene = Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
+  const isCrowPotScene = !isFoxScene && Boolean(crow || scene.pot);
   const stickProgress =
     scene.pot?.showStick && scene.pot?.stickProgress === undefined
       ? interpolate(frame, [0, dur], [0.1, 0.95])
@@ -103,7 +125,7 @@ const StoryScene: React.FC<{
           <Audio src={staticFile('sfx/whoosh.wav')} volume={0.28} />
         </Sequence>
       )}
-      {scene.isMoralEnd && (
+      {(scene.isMoralEnd || (scene.suspense ?? 0) > 0.6) && (
         <Sequence from={2} durationInFrames={20}>
           <Audio src={staticFile('sfx/ding.wav')} volume={0.35} />
         </Sequence>
@@ -115,9 +137,34 @@ const StoryScene: React.FC<{
         cameraScale={cam.scale}
         cameraX={cam.x}
         cameraY={cam.y}
+        cameraRotate={cam.rotate}
         raceTrack={Boolean(scene.raceTrack)}
+        suspense={scene.suspense || 0}
       >
-        {isCrowScene ? (
+        {isFoxScene ? (
+          <>
+            {scene.branch ? <TreeBranch x={210} y={810} /> : null}
+            {scene.hunter ? <HunterWithNet x={620} y={1185} /> : null}
+            {fox ? (
+              <FoxPuppet
+                x={foxX}
+                y={fox.y}
+                flip={fox.flip ?? false}
+                state={fox.state as FoxState}
+              />
+            ) : null}
+            {scene.roti ? <RotiProp x={rotiX} y={rotiY} scale={scene.roti.scale ?? 1} /> : null}
+            {scene.bush ? <BerryBush x={715} y={1225} scale={1.15} /> : null}
+            {crow ? (
+              <ExpressiveCrowPuppet
+                x={crowX}
+                y={crow.y}
+                flip={crow.flip ?? false}
+                state={crow.state as CrowState}
+              />
+            ) : null}
+          </>
+        ) : isCrowPotScene ? (
           <>
             {scene.pot ? (
               <ClayPot
