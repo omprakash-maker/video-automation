@@ -4,9 +4,11 @@ export interface WordTiming {
   endMs: number;
 }
 
-export type MoodKind = 'sunny' | 'golden' | 'tense' | 'night' | 'drought';
+export type MoodKind = 'sunny' | 'golden' | 'tense' | 'night' | 'drought' | 'storm' | 'dawn';
 export type RabbitState = 'quiet' | 'asking' | 'nodding' | 'reflective' | 'running';
 export type TortoiseState = 'celebrating' | 'smiling' | 'listening' | 'surprised' | 'walking';
+export type ParrotState = 'happy' | 'clipping' | 'devoted' | 'shocked' | 'falling' | 'shouting';
+export type MynaState = 'calm' | 'worried' | 'flying' | 'carrying' | 'motherly' | 'solemn';
 export type CrowState =
   | 'thirsty'
   | 'flying'
@@ -44,6 +46,33 @@ export interface SceneItem {
   showCrowd?: boolean;
   raceTrack?: boolean;
   isMoralEnd?: boolean;
+  showRiver?: boolean;
+  storm?: boolean;
+  parrot?: {
+    x: number;
+    toX?: number;
+    y: number;
+    toY?: number;
+    state: string;
+    clippedWings?: boolean;
+    flip?: boolean;
+  };
+  myna?: {
+    x: number;
+    toX?: number;
+    y: number;
+    toY?: number;
+    state: string;
+    flip?: boolean;
+  };
+  tree?: {
+    showNest?: boolean;
+    chicksInNest?: number;
+    safeChicks?: number;
+    branchBreaking?: boolean;
+    branchBroken?: boolean;
+    showRipples?: boolean;
+  };
   rabbit?: CharacterPlacement;
   tortoise?: CharacterPlacement;
   crow?: CharacterPlacement;

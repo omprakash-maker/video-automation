@@ -9,6 +9,8 @@ interface ForestStageProps {
   cameraY?: number;
   cameraRotate?: number;
   raceTrack?: boolean;
+  showRiver?: boolean;
+  storm?: boolean;
   suspense?: number;
   children?: React.ReactNode;
 }
@@ -106,6 +108,36 @@ const PALETTES: Record<
     groundDark: '#713F12',
     path: '#CA8A04',
   },
+  storm: {
+    skyTop: '#020617',
+    skyMid: '#0F172A',
+    skyBottom: '#334155',
+    sun: '#94A3B8',
+    hillFar: '#0F172A',
+    hillMid: '#1E293B',
+    hillNear: '#064E3B',
+    trunk: '#1C1917',
+    leafLight: '#0F766E',
+    leafDark: '#022C22',
+    ground: '#064E3B',
+    groundDark: '#022C22',
+    path: '#451A03',
+  },
+  dawn: {
+    skyTop: '#7C2D12',
+    skyMid: '#FB923C',
+    skyBottom: '#FEF3C7',
+    sun: '#FEF08A',
+    hillFar: '#9A3412',
+    hillMid: '#115E59',
+    hillNear: '#15803D',
+    trunk: '#5C2D0C',
+    leafLight: '#22C55E',
+    leafDark: '#14532D',
+    ground: '#16A34A',
+    groundDark: '#052E16',
+    path: '#D97706',
+  },
 };
 
 export const ForestStage: React.FC<ForestStageProps> = ({
@@ -115,14 +147,17 @@ export const ForestStage: React.FC<ForestStageProps> = ({
   cameraY = 0,
   cameraRotate = 0,
   raceTrack = false,
+  showRiver = false,
+  storm = false,
   suspense = 0,
   children,
 }) => {
   const frame = useCurrentFrame();
   const pal = PALETTES[mood] || PALETTES.sunny;
-  const cloudDrift = (frame * 0.65) % 1400;
-  const sway = Math.sin(frame * 0.045) * 5;
-  const grassSway = Math.sin(frame * 0.07) * 6;
+  const cloudDrift = (frame * (storm ? 2.4 : 0.65)) % 1400;
+  const sway = Math.sin(frame * (storm ? 0.22 : 0.045)) * (storm ? 14 : 5);
+  const grassSway = Math.sin(frame * (storm ? 0.28 : 0.07)) * (storm ? 14 : 6);
+  const lightningAlpha = storm && (frame % 75 === 12 || frame % 75 === 14) ? 0.55 : 0;
 
   return (
     <AbsoluteFill style={{ overflow: 'hidden', backgroundColor: pal.skyTop }}>
@@ -155,13 +190,30 @@ export const ForestStage: React.FC<ForestStageProps> = ({
           <rect width={1080} height={1920} fill={`url(#sky-${mood})`} />
 
           {/* Sun / Moon Halo + Volumetric God-Rays */}
-          <circle cx={820} cy={300} r={145} fill={pal.sun} opacity={0.18} />
-          <circle cx={820} cy={300} r={82} fill={pal.sun} opacity={0.95} />
-          {mood !== 'tense' && (
-            <g opacity={mood === 'golden' ? 0.75 : 0.45}>
+          {!storm && (
+            <>
+              <circle cx={820} cy={300} r={145} fill={pal.sun} opacity={0.18} />
+              <circle cx={820} cy={300} r={82} fill={pal.sun} opacity={0.95} />
+            </>
+          )}
+          {mood !== 'tense' && !storm && (
+            <g opacity={mood === 'golden' || mood === 'dawn' ? 0.75 : 0.45}>
               <polygon points="820,300 220,1260 440,1260" fill="url(#godray)" />
               <polygon points="820,300 560,1260 800,1260" fill="url(#godray)" />
             </g>
+          )}
+
+          {/* Storm Lightning Bolt */}
+          {storm && lightningAlpha > 0 && (
+            <path
+              d="M 780 60 L 710 340 L 790 360 L 680 720"
+              fill="none"
+              stroke="#E0F2FE"
+              strokeWidth={12}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              opacity={0.95}
+            />
           )}
 
           {/* Soft Drifting Clouds */}
@@ -229,17 +281,46 @@ export const ForestStage: React.FC<ForestStageProps> = ({
             </g>
           ))}
 
-          {/* Rich Forest Floor & Dirt Trail */}
+          {/* Rich Forest Floor & Dirt Trail or River */}
           <rect x={-60} y={1230} width={1200} height={740} fill={`url(#ground-${mood})`} />
-          <path
-            d="M -60 1285 Q 540 1235 1140 1285 L 1140 1475 Q 540 1410 -60 1475 Z"
-            fill={pal.path}
-            opacity={0.92}
-          />
-          {/* Subtle trail pebbles */}
-          {[180, 390, 610, 840].map((px, i) => (
-            <ellipse key={px} cx={px} cy={1360 + (i % 2) * 28} rx={18} ry={8} fill="#78350F" opacity={0.35} />
-          ))}
+          {showRiver ? (
+            <g>
+              {/* River Banks */}
+              <path d="M -60 1310 Q 540 1280 1140 1310 L 1140 1660 L -60 1660 Z" fill="#0C4A6E" />
+              <path
+                d="M -60 1330 Q 540 1300 1140 1330 L 1140 1630 Q 540 1600 -60 1630 Z"
+                fill={storm ? '#0369A1' : '#0EA5E9'}
+                opacity={0.9}
+              />
+              {/* Animated River Currents */}
+              {Array.from({ length: 9 }).map((_, i) => {
+                const rx = (((i * 150 + frame * (storm ? 14 : 5)) % 1260) + 1260) % 1260 - 90;
+                const ry = 1365 + (i % 3) * 72;
+                return (
+                  <path
+                    key={`wave-${i}`}
+                    d={`M ${rx} ${ry} Q ${rx + 45} ${ry - (storm ? 12 : 6)} ${rx + 90} ${ry}`}
+                    fill="none"
+                    stroke="#BAE6FD"
+                    strokeWidth={storm ? 6 : 4}
+                    strokeLinecap="round"
+                    opacity={0.75}
+                  />
+                );
+              })}
+            </g>
+          ) : (
+            <>
+              <path
+                d="M -60 1285 Q 540 1235 1140 1285 L 1140 1475 Q 540 1410 -60 1475 Z"
+                fill={pal.path}
+                opacity={0.92}
+              />
+              {[180, 390, 610, 840].map((px, i) => (
+                <ellipse key={px} cx={px} cy={1360 + (i % 2) * 28} rx={18} ry={8} fill="#78350F" opacity={0.35} />
+              ))}
+            </>
+          )}
 
           {raceTrack && (
             <g>
@@ -279,6 +360,28 @@ export const ForestStage: React.FC<ForestStageProps> = ({
 
           {children}
 
+          {/* Driving Storm Rain & Wind Gusts */}
+          {storm && (
+            <g opacity={0.65}>
+              {Array.from({ length: 28 }).map((_, i) => {
+                const rx = ((i * 83 - frame * 26) % 1200 + 1200) % 1200 - 60;
+                const ry = ((i * 137 + frame * 42) % 1920 + 1920) % 1920;
+                return (
+                  <line
+                    key={`rain-${i}`}
+                    x1={rx}
+                    y1={ry}
+                    x2={rx - 36}
+                    y2={ry + 78}
+                    stroke="#BAE6FD"
+                    strokeWidth={3.5}
+                    strokeLinecap="round"
+                  />
+                );
+              })}
+            </g>
+          )}
+
           {/* Foreground Swaying Grass Tufts for Depth */}
           {[60, 210, 450, 740, 960].map((gx, i) => (
             <g key={`grass-${gx}`} transform={`translate(${gx}, 1480)`}>
@@ -295,7 +398,17 @@ export const ForestStage: React.FC<ForestStageProps> = ({
         </svg>
       </div>
 
-      {/* Suspense Dark Vignette Overlay */}
+      {/* Lightning Flash & Suspense Dark Vignette Overlay */}
+      {lightningAlpha > 0 && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            backgroundColor: `rgba(224, 242, 254, ${lightningAlpha})`,
+            pointerEvents: 'none',
+          }}
+        />
+      )}
       {suspense > 0 && (
         <div
           style={{

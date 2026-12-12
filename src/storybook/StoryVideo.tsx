@@ -13,7 +13,7 @@ import { TransitionSeries, springTiming } from '@remotion/transitions';
 import { slide } from '@remotion/transitions/slide';
 import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari';
 
-import { CrowState, FoxState, RabbitState, SceneItem, TimelineData, TortoiseState } from '../types';
+import { CrowState, FoxState, MynaState, ParrotState, RabbitState, SceneItem, TimelineData, TortoiseState } from '../types';
 import { Captions } from '../components/Captions';
 import { ForestStage } from './ForestStage';
 import { BirdPuppet, DeerPuppet, FinishLine, RabbitPuppet, TortoisePuppet } from './Characters';
@@ -26,6 +26,7 @@ import {
   RotiProp,
   TreeBranch,
 } from './FoxAndCrowStory';
+import { HomeTree, MynaPuppet, ParrotPuppet } from './ParrotAndMyna';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -74,6 +75,20 @@ const resolveCamera = (camera: string | undefined, frame: number, dur: number) =
       return { scale: interpolate(frame, [0, dur], [1.1, 1.22]), x: -50, y: -65, rotate: 0 };
     case 'branch-high':
       return { scale: interpolate(frame, [0, dur], [1.12, 1.24]), x: 90, y: 180, rotate: -1.2 };
+    case 'tree-branch':
+      return { scale: interpolate(frame, [0, dur], [1.22, 1.34]), x: 115, y: 145, rotate: 0 };
+    case 'parrot-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.45, 1.6]), x: 155, y: 120, rotate: 0 };
+    case 'myna-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.45, 1.6]), x: 40, y: 120, rotate: 0 };
+    case 'nest-reveal':
+      return { scale: interpolate(frame, [0, dur], [1.25, 1.48]), x: 35, y: 270, rotate: 0 };
+    case 'river-fall':
+      return { scale: interpolate(frame, [0, dur], [1.02, 1.15]), x: 30, y: interpolate(frame, [0, dur], [40, -140]), rotate: -1 };
+    case 'river-solemn':
+      return { scale: interpolate(frame, [0, dur], [1.0, 1.1]), x: 0, y: -90, rotate: 0 };
+    case 'sky-flight':
+      return { scale: interpolate(frame, [0, dur], [1.05, 1.15]), x: interpolate(frame, [0, dur], [30, -45]), y: 160, rotate: 0 };
     case 'suspense-reveal':
       return { scale: interpolate(frame, [0, dur], [1.05, 1.26]), x: -45, y: -40, rotate: interpolate(frame, [0, dur], [0, -1.5]) };
     case 'crowd-pan':
@@ -111,8 +126,16 @@ const StoryScene: React.FC<{
   const rotiX = scene.roti ? interpolate(frame, [0, dur], [scene.roti.x, scene.roti.toX ?? scene.roti.x]) : 0;
   const rotiY = scene.roti ? interpolate(frame, [0, dur], [scene.roti.y, scene.roti.toY ?? scene.roti.y]) : 0;
 
-  const isFoxScene = Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
-  const isCrowPotScene = !isFoxScene && Boolean(crow || scene.pot);
+  const parrot = scene.parrot;
+  const myna = scene.myna;
+  const parrotX = parrot ? interpolate(frame, [0, dur], [parrot.x, parrot.toX ?? parrot.x]) : 320;
+  const parrotY = parrot ? interpolate(frame, [0, dur], [parrot.y, parrot.toY ?? parrot.y]) : 770;
+  const mynaX = myna ? interpolate(frame, [0, dur], [myna.x, myna.toX ?? myna.x]) : 460;
+  const mynaY = myna ? interpolate(frame, [0, dur], [myna.y, myna.toY ?? myna.y]) : 770;
+
+  const isParrotMynaScene = Boolean(parrot || myna || scene.tree);
+  const isFoxScene = !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
+  const isCrowPotScene = !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
   const stickProgress =
     scene.pot?.showStick && scene.pot?.stickProgress === undefined
       ? interpolate(frame, [0, dur], [0.1, 0.95])
@@ -139,9 +162,47 @@ const StoryScene: React.FC<{
         cameraY={cam.y}
         cameraRotate={cam.rotate}
         raceTrack={Boolean(scene.raceTrack)}
+        showRiver={Boolean(scene.showRiver)}
+        storm={Boolean(scene.storm)}
         suspense={scene.suspense || 0}
       >
-        {isFoxScene ? (
+        {isParrotMynaScene ? (
+          <>
+            <HomeTree
+              storm={Boolean(scene.storm)}
+              showNest={scene.tree?.showNest ?? false}
+              chicksInNest={scene.tree?.chicksInNest ?? 4}
+              safeChicks={scene.tree?.safeChicks ?? 0}
+              branchBreaking={Boolean(scene.tree?.branchBreaking)}
+              branchBroken={Boolean(scene.tree?.branchBroken)}
+              showRipples={Boolean(scene.tree?.showRipples)}
+            />
+            {scene.showCrowd ? (
+              <>
+                <DeerPuppet x={850} y={1185} scale={0.92} />
+                <BirdPuppet x={260} y={480} color="#38BDF8" />
+                <BirdPuppet x={840} y={440} color="#F472B6" />
+              </>
+            ) : null}
+            {parrot ? (
+              <ParrotPuppet
+                x={parrotX}
+                y={parrotY}
+                clippedWings={Boolean(parrot.clippedWings)}
+                flip={parrot.flip ?? false}
+                state={parrot.state as ParrotState}
+              />
+            ) : null}
+            {myna ? (
+              <MynaPuppet
+                x={mynaX}
+                y={mynaY}
+                flip={myna.flip ?? false}
+                state={myna.state as MynaState}
+              />
+            ) : null}
+          </>
+        ) : isFoxScene ? (
           <>
             {scene.branch ? <TreeBranch x={210} y={810} /> : null}
             {scene.hunter ? <HunterWithNet x={620} y={1185} /> : null}
