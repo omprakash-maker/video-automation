@@ -6,8 +6,7 @@
     "moralText": "हर आवाज़ झूठ नहीं होती।",
     "fps": 30,
     "width": 1080,
-    "height": 1920,
-    "cleanCinema": true
+    "height": 1920
   },
   "theme": {
     "accentColor": "#F59E0B",
