@@ -23,8 +23,12 @@ import {
   RiverTurtleState,
   SceneItem,
   ScorpionState,
+  ShepherdState,
+  SheepState,
   TimelineData,
   TortoiseState,
+  VillagersState,
+  WolfState,
 } from '../types';
 import { Captions } from '../components/Captions';
 import { ForestStage } from './ForestStage';
@@ -45,6 +49,12 @@ import {
   RiverTurtlePuppet,
   ScorpionPuppet,
 } from './TurtleAndScorpion';
+import {
+  SheepPuppet,
+  ShepherdBoyPuppet,
+  VillagersGroup,
+  WolfPuppet,
+} from './ShepherdStory';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -115,6 +125,16 @@ const resolveCamera = (camera: string | undefined, frame: number, dur: number) =
       return { scale: interpolate(frame, [0, dur], [1.35, 1.52]), x: -135, y: -290, rotate: 0 };
     case 'bank-hunter-reveal':
       return { scale: interpolate(frame, [0, dur], [1.06, 1.24]), x: -95, y: -145, rotate: -1 };
+    case 'shepherd-wide':
+      return { scale: interpolate(frame, [0, dur], [1.0, 1.12]), x: 0, y: -20, rotate: 0 };
+    case 'shepherd-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.32, 1.5]), x: -30, y: -120, rotate: 0 };
+    case 'wolf-prowl':
+      return { scale: interpolate(frame, [0, dur], [1.14, 1.3]), x: -140, y: -40, rotate: -1 };
+    case 'villagers-run':
+      return { scale: interpolate(frame, [0, dur], [1.05, 1.2]), x: 80, y: -30, rotate: 0 };
+    case 'village-escape':
+      return { scale: interpolate(frame, [0, dur], [1.08, 1.22]), x: -60, y: -30, rotate: 0 };
     case 'suspense-reveal':
       return { scale: interpolate(frame, [0, dur], [1.05, 1.26]), x: -45, y: -40, rotate: interpolate(frame, [0, dur], [0, -1.5]) };
     case 'crowd-pan':
@@ -135,7 +155,8 @@ const StoryScene: React.FC<{
   brandHandle: string;
   moralHeading?: string;
   moralText?: string;
-}> = ({ scene, isFirst, storyTitle, brandHandle, moralHeading, moralText }) => {
+  cleanCinema?: boolean;
+}> = ({ scene, isFirst, storyTitle, brandHandle, moralHeading, moralText, cleanCinema = false }) => {
   const frame = useCurrentFrame();
   const dur = Math.max(scene.durationInFrames, 30);
   const cam = resolveCamera(scene.camera, frame, dur);
@@ -168,10 +189,19 @@ const StoryScene: React.FC<{
   const scorpY = scorp ? interpolate(frame, [0, dur], [scorp.y, scorp.toY ?? scorp.y]) : 1355;
   const rHunterX = rHunter ? interpolate(frame, [0, dur], [rHunter.x, rHunter.toX ?? rHunter.x]) : 880;
 
-  const isTurtleScorpionScene = Boolean(rTurtle || scorp || rHunter);
-  const isParrotMynaScene = !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
-  const isFoxScene = !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
-  const isCrowPotScene = !isTurtleScorpionScene && !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
+  const shepherd = scene.shepherd;
+  const wolf = scene.wolf;
+  const sheepList = scene.sheepList;
+  const villagers = scene.villagers;
+  const shepherdX = shepherd ? interpolate(frame, [0, dur], [shepherd.x, shepherd.toX ?? shepherd.x]) : 360;
+  const shepherdY = shepherd ? interpolate(frame, [0, dur], [shepherd.y, shepherd.toY ?? shepherd.y]) : 1380;
+  const villagersX = villagers ? interpolate(frame, [0, dur], [villagers.x, villagers.toX ?? villagers.x]) : 780;
+
+  const isShepherdStory = Boolean(shepherd || wolf || sheepList || villagers);
+  const isTurtleScorpionScene = !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
+  const isParrotMynaScene = !isShepherdStory && !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
+  const isFoxScene = !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
+  const isCrowPotScene = !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
   const stickProgress =
     scene.pot?.showStick && scene.pot?.stickProgress === undefined
       ? interpolate(frame, [0, dur], [0.1, 0.95])
@@ -202,7 +232,37 @@ const StoryScene: React.FC<{
         storm={Boolean(scene.storm)}
         suspense={scene.suspense || 0}
       >
-        {isTurtleScorpionScene ? (
+        {isShepherdStory ? (
+          <>
+            {sheepList?.map((s, idx) => (
+              <SheepPuppet key={idx} x={s.x} y={s.y} state={(s.state as SheepState) || 'grazing'} />
+            ))}
+            {wolf ? (
+              <WolfPuppet
+                x={wolf.x}
+                y={wolf.y}
+                flip={wolf.flip ?? false}
+                state={wolf.state as WolfState}
+              />
+            ) : null}
+            {scene.bush ? <BerryBush x={780} y={1395} scale={1.1} /> : null}
+            {villagers ? (
+              <VillagersGroup
+                x={villagersX}
+                y={villagers.y}
+                state={villagers.state as VillagersState}
+              />
+            ) : null}
+            {shepherd ? (
+              <ShepherdBoyPuppet
+                x={shepherdX}
+                y={shepherdY}
+                flip={shepherd.flip ?? false}
+                state={shepherd.state as ShepherdState}
+              />
+            ) : null}
+          </>
+        ) : isTurtleScorpionScene ? (
           <>
             {scene.riverRock ? <RiverRock x={785} y={1450} /> : null}
             {rHunter ? (
@@ -321,11 +381,11 @@ const StoryScene: React.FC<{
         )}
       </ForestStage>
 
-      {scene.bubble ? (
+      {scene.bubble && !cleanCinema ? (
         <SpeechBubble text={scene.bubble.text} x={scene.bubble.x} y={scene.bubble.y} />
       ) : null}
 
-      {isFirst && (
+      {isFirst && !cleanCinema && (
         <div
           style={{
             position: 'absolute',
@@ -349,7 +409,7 @@ const StoryScene: React.FC<{
         </div>
       )}
 
-      {scene.isMoralEnd && (
+      {scene.isMoralEnd && !cleanCinema && (
         <div
           style={{
             position: 'absolute',
@@ -385,6 +445,7 @@ export const StoryVideo: React.FC<{ timeline: TimelineData }> = ({ timeline }) =
   const storyTitle = timeline.meta?.title || 'कहानी';
   const moralHeading = timeline.meta?.moralHeading;
   const moralText = timeline.meta?.moralText;
+  const cleanCinema = Boolean(timeline.meta?.cleanCinema);
 
   return (
     <AbsoluteFill style={{ fontFamily }}>
@@ -403,6 +464,7 @@ export const StoryVideo: React.FC<{ timeline: TimelineData }> = ({ timeline }) =
                   brandHandle={brandHandle}
                   moralHeading={moralHeading}
                   moralText={moralText}
+                  cleanCinema={cleanCinema}
                 />
               </TransitionSeries.Sequence>
               {!isLast && (
@@ -419,44 +481,48 @@ export const StoryVideo: React.FC<{ timeline: TimelineData }> = ({ timeline }) =
         })}
       </TransitionSeries>
 
-      <div
-        style={{
-          position: 'absolute',
-          top: 40,
-          right: 40,
-          padding: '8px 20px',
-          borderRadius: 999,
-          backgroundColor: 'rgba(3, 17, 20, 0.72)',
-          border: '1.5px solid #F59E0B',
-          color: '#FDE047',
-          fontSize: 24,
-          fontWeight: 700,
-        }}
-      >
-        {brandHandle}
-      </div>
+      {!cleanCinema && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 40,
+            right: 40,
+            padding: '8px 20px',
+            borderRadius: 999,
+            backgroundColor: 'rgba(3, 17, 20, 0.72)',
+            border: '1.5px solid #F59E0B',
+            color: '#FDE047',
+            fontSize: 24,
+            fontWeight: 700,
+          }}
+        >
+          {brandHandle}
+        </div>
+      )}
 
-      <TransitionSeries>
-        {timeline.scenes.map((scene, index) => {
-          const isLast = index === timeline.scenes.length - 1;
-          return (
-            <React.Fragment key={`cap-${scene.id || index}`}>
-              <TransitionSeries.Sequence durationInFrames={scene.durationInFrames}>
-                <Captions words={scene.words || []} theme={timeline.theme} />
-              </TransitionSeries.Sequence>
-              {!isLast && (
-                <TransitionSeries.Transition
-                  presentation={slide({ direction: 'from-right' })}
-                  timing={springTiming({
-                    config: { damping: 20, stiffness: 260 },
-                    durationInFrames: transitionFrames,
-                  })}
-                />
-              )}
-            </React.Fragment>
-          );
-        })}
-      </TransitionSeries>
+      {!cleanCinema && (
+        <TransitionSeries>
+          {timeline.scenes.map((scene, index) => {
+            const isLast = index === timeline.scenes.length - 1;
+            return (
+              <React.Fragment key={`cap-${scene.id || index}`}>
+                <TransitionSeries.Sequence durationInFrames={scene.durationInFrames}>
+                  <Captions words={scene.words || []} theme={timeline.theme} />
+                </TransitionSeries.Sequence>
+                {!isLast && (
+                  <TransitionSeries.Transition
+                    presentation={slide({ direction: 'from-right' })}
+                    timing={springTiming({
+                      config: { damping: 20, stiffness: 260 },
+                      durationInFrames: transitionFrames,
+                    })}
+                  />
+                )}
+              </React.Fragment>
+            );
+          })}
+        </TransitionSeries>
+      )}
     </AbsoluteFill>
   );
 };

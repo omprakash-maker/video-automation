@@ -14,9 +14,10 @@ TIMELINE_PATH = ROOT / "src" / "generated" / "timeline.json"
 
 
 def clean_narration_for_tts(text: str) -> str:
-    """Remove markdown symbols and bracketed stage labels so TTS never fails."""
+    """Remove markdown symbols, quotes, and XML entities so TTS never fails."""
     cleaned = re.sub(r"\*\*?\[[^\]]*\]\*?\*?", " ", text)
-    cleaned = re.sub(r"[#*_`~]+", " ", cleaned)
+    cleaned = re.sub(r"[#*_`~\"'“”‘’<>&\\]+", " ", cleaned)
+    cleaned = cleaned.replace("…", ", ").replace("...", ", ")
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 
@@ -48,31 +49,43 @@ async def synthesize_scene(scene: dict, voice_cfg: dict, fps: int) -> dict:
     out_mp3 = AUDIO_DIR / f"{scene_id}.mp3"
 
     voice_name = scene.get("voiceName") or voice_cfg.get("voiceName", "hi-IN-MadhurNeural")
-    rate = scene.get("rate") or voice_cfg.get("rate", "-3%")
-    pitch = scene.get("pitch") or voice_cfg.get("pitch", "-2Hz")
+    rate = scene.get("rate") or voice_cfg.get("rate", "+0%")
+    pitch = scene.get("pitch") or voice_cfg.get("pitch", "+0Hz")
 
-    # Convert ellipsis into natural comma/period pauses for expressive pacing
-    tts_text = tts_text.replace("…", ", ").replace("...", ", ")
+    # Try synthesis with retries and fallback
+    for attempt in range(4):
+        try:
+            curr_rate = rate if attempt == 0 else "+0%"
+            curr_pitch = pitch if attempt == 0 else "+0Hz"
+            communicate = edge_tts.Communicate(tts_text, voice=voice_name, rate=curr_rate, pitch=curr_pitch)
+            word_events: list[dict] = []
 
-    communicate = edge_tts.Communicate(tts_text, voice=voice_name, rate=rate, pitch=pitch)
-    word_events: list[dict] = []
+            with open(out_mp3, "wb") as f:
+                async for chunk in communicate.stream():
+                    ctype = chunk.get("type")
+                    if ctype == "audio":
+                        f.write(chunk["data"])
+                    elif ctype == "WordBoundary":
+                        start_ms = chunk["offset"] / 10_000.0
+                        dur_ms = chunk["duration"] / 10_000.0
+                        word_events.append({
+                            "word": chunk["text"],
+                            "startMs": round(start_ms, 1),
+                            "endMs": round(start_ms + dur_ms, 1),
+                        })
 
-    with open(out_mp3, "wb") as f:
-        async for chunk in communicate.stream():
-            ctype = chunk.get("type")
-            if ctype == "audio":
-                f.write(chunk["data"])
-            elif ctype == "WordBoundary":
-                start_ms = chunk["offset"] / 10_000.0
-                dur_ms = chunk["duration"] / 10_000.0
-                word_events.append({
-                    "word": chunk["text"],
-                    "startMs": round(start_ms, 1),
-                    "endMs": round(start_ms + dur_ms, 1),
-                })
-
-    audio_info = MP3(out_mp3)
-    duration_ms = audio_info.info.length * 1000.0
+            if out_mp3.exists() and out_mp3.stat().st_size > 500:
+                audio_info = MP3(out_mp3)
+                duration_ms = audio_info.info.length * 1000.0
+                if duration_ms > 100:
+                    break
+        except Exception as err:
+            print(f"Warning: attempt {attempt+1} failed for {scene_id}: {err}")
+            await asyncio.sleep(1.5 * (attempt + 1))
+    else:
+        # Fallback empty sound safeguard if all attempts fail
+        duration_ms = 3500.0
+        word_events = []
 
     if not word_events:
         word_events = build_fallback_words(tts_text, duration_ms)

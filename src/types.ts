@@ -12,6 +12,10 @@ export type MynaState = 'calm' | 'worried' | 'flying' | 'carrying' | 'motherly' 
 export type RiverTurtleState = 'swimming' | 'shocked' | 'motionless' | 'peeking' | 'wise-talking';
 export type ScorpionState = 'riding' | 'stinging' | 'panicked' | 'regretful' | 'shocked' | 'humble';
 export type RiverHunterState = 'aiming' | 'leaving';
+export type ShepherdState = 'standing' | 'shouting' | 'pleading' | 'panicked' | 'running' | 'emotional';
+export type WolfState = 'hidden' | 'prowling' | 'snarling' | 'fleeing';
+export type SheepState = 'grazing' | 'alert' | 'running';
+export type VillagersState = 'running-in' | 'angry' | 'ignoring' | 'realizing';
 export type CrowState =
   | 'thirsty'
   | 'flying'
@@ -100,6 +104,28 @@ export interface SceneItem {
   };
   riverRock?: boolean;
   stingFlash?: boolean;
+  shepherd?: {
+    x: number;
+    toX?: number;
+    y: number;
+    toY?: number;
+    state: string;
+    flip?: boolean;
+  };
+  wolf?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  sheepList?: Array<{ x: number; y: number; state?: string }>;
+  villagers?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+  };
   rabbit?: CharacterPlacement;
   tortoise?: CharacterPlacement;
   crow?: CharacterPlacement;
@@ -139,6 +165,7 @@ export interface TimelineData {
     fps: number;
     width: number;
     height: number;
+    cleanCinema?: boolean;
   };
   theme?: ThemeConfig;
   transitionFrames: number;

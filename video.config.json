@@ -1,12 +1,13 @@
 {
   "meta": {
-    "title": "कछुआ और बिच्छू: शांत दिमाग 🐢🦂",
+    "title": "सच्चा चरवाहा और भेड़िया",
     "brandHandle": "@OPG",
-    "moralHeading": "असली ताकत:",
-    "moralText": "हर शांत इंसान कमजोर नहीं होता।",
+    "moralHeading": "सच्चाई:",
+    "moralText": "हर आवाज़ झूठ नहीं होती।",
     "fps": 30,
     "width": 1080,
-    "height": 1920
+    "height": 1920,
+    "cleanCinema": true
   },
   "theme": {
     "accentColor": "#F59E0B",
@@ -21,171 +22,144 @@
   },
   "scenes": [
     {
-      "id": "ts1",
-      "title": "नदी का राज़",
+      "id": "sw1",
+      "title": "एक गलतफहमी",
       "mood": "tense",
-      "camera": "river-wide",
-      "showRiver": true,
-      "suspense": 0.55,
-      "rate": "-6%",
-      "pitch": "-3Hz",
-      "riverTurtle": { "x": 380, "toX": 430, "y": 1445, "state": "motionless" },
-      "scorpion": { "x": 380, "toX": 430, "y": 1358, "state": "riding" },
-      "narration": "सबने सुना है कि बिच्छू ने नदी के बीच कछुए को डंक मार दिया था, और कछुआ मर गया था… लेकिन उस दिन जंगल में जो हुआ, वो किसी ने नहीं देखा।"
+      "camera": "shepherd-wide",
+      "suspense": 0.5,
+      "rate": "-5%",
+      "pitch": "-2Hz",
+      "shepherd": { "x": 340, "toX": 340, "y": 1370, "state": "emotional" },
+      "sheepList": [
+        { "x": 190, "y": 1410, "state": "grazing" },
+        { "x": 480, "y": 1425, "state": "grazing" },
+        { "x": 640, "y": 1395, "state": "grazing" }
+      ],
+      "narration": "जिस लड़के को पूरा गाँव झूठा और आलसी समझता था, असल में वो झूठ बोल ही नहीं रहा था।"
     },
     {
-      "id": "ts2",
-      "title": "नदी पार",
-      "mood": "sunny",
-      "camera": "river-wide",
-      "showRiver": true,
-      "rate": "-2%",
-      "pitch": "+1Hz",
-      "riverTurtle": { "x": 240, "toX": 450, "y": 1445, "state": "swimming" },
-      "scorpion": { "x": 240, "toX": 450, "y": 1355, "state": "riding" },
-      "narration": "एक दिन कछुआ, बिच्छू को अपनी पीठ पर बैठाकर नदी पार करा रहा था।"
-    },
-    {
-      "id": "ts3",
-      "title": "अचानक डंक",
-      "mood": "tense",
-      "camera": "turtle-closeup",
-      "showRiver": true,
-      "suspense": 0.65,
-      "stingFlash": true,
+      "id": "sw2",
+      "title": "भेड़िया आया",
+      "mood": "golden",
+      "camera": "shepherd-closeup",
       "rate": "+2%",
       "pitch": "+3Hz",
-      "riverTurtle": { "x": 430, "toX": 430, "y": 1445, "state": "shocked" },
-      "scorpion": { "x": 430, "toX": 435, "y": 1355, "state": "stinging" },
-      "narration": "तभी अचानक, बिच्छू ने उसे डंक मार दिया।"
+      "shepherd": { "x": 360, "toX": 380, "y": 1370, "state": "shouting" },
+      "sheepList": [
+        { "x": 190, "y": 1410, "state": "alert" },
+        { "x": 580, "y": 1410, "state": "alert" }
+      ],
+      "narration": "जब भी वो चिल्लाता, भेड़िया आया! भेड़िया आया! गाँववाले दौड़कर पहुँचते… लेकिन वहाँ कोई भेड़िया नहीं मिलता।"
     },
     {
-      "id": "ts4",
-      "title": "बिल्कुल शांत",
+      "id": "sw3",
+      "title": "गाँववालों का गुस्सा",
       "mood": "tense",
-      "camera": "turtle-closeup",
-      "showRiver": true,
-      "suspense": 0.78,
-      "rate": "-7%",
-      "pitch": "-3Hz",
-      "riverTurtle": { "x": 430, "toX": 430, "y": 1448, "state": "motionless" },
-      "scorpion": { "x": 430, "toX": 430, "y": 1358, "state": "shocked" },
-      "narration": "कछुआ कुछ ही देर में बिल्कुल शांत हो गया। उसकी आँखें बंद थीं, और शरीर भी हिल नहीं रहा था।"
-    },
-    {
-      "id": "ts5",
-      "title": "घबराया बिच्छू",
-      "mood": "tense",
-      "camera": "river-wide",
-      "showRiver": true,
-      "riverRock": true,
-      "suspense": 0.6,
-      "rate": "+0%",
-      "pitch": "+2Hz",
-      "riverTurtle": { "x": 410, "toX": 410, "y": 1448, "state": "motionless" },
-      "scorpion": { "x": 420, "toX": 780, "y": 1358, "toY": 1390, "state": "panicked" },
-      "narration": "बिच्छू घबराकर उसकी पीठ से उतर गया।"
-    },
-    {
-      "id": "ts6",
-      "title": "पछतावा",
-      "mood": "tense",
-      "camera": "scorpion-closeup",
-      "showRiver": true,
-      "riverRock": true,
-      "suspense": 0.65,
-      "rate": "-6%",
-      "pitch": "-3Hz",
-      "riverTurtle": { "x": 410, "toX": 410, "y": 1448, "state": "motionless" },
-      "scorpion": { "x": 780, "toX": 780, "y": 1390, "state": "regretful", "flip": true },
-      "narration": "उसे लगा, कि उसने अपने इकलौते सहारे को ही मार दिया है।"
-    },
-    {
-      "id": "ts7",
-      "title": "छुपा हुआ सच",
-      "mood": "golden",
-      "camera": "turtle-closeup",
-      "showRiver": true,
-      "riverRock": true,
-      "suspense": 0.25,
-      "rate": "-5%",
-      "pitch": "+0Hz",
-      "riverTurtle": { "x": 410, "toX": 410, "y": 1448, "state": "peeking" },
-      "scorpion": { "x": 780, "toX": 780, "y": 1390, "state": "regretful", "flip": true },
-      "narration": "लेकिन असल में, कछुआ मरा नहीं था।"
-    },
-    {
-      "id": "ts8",
-      "title": "शिकारी का खतरा",
-      "mood": "night",
-      "camera": "bank-hunter-reveal",
-      "showRiver": true,
-      "riverRock": true,
-      "suspense": 0.85,
+      "camera": "villagers-run",
       "rate": "-4%",
       "pitch": "-2Hz",
-      "riverTurtle": { "x": 380, "toX": 380, "y": 1448, "state": "motionless" },
-      "scorpion": { "x": 775, "toX": 775, "y": 1390, "state": "shocked", "flip": true },
-      "riverHunter": { "x": 890, "toX": 865, "y": 1165, "state": "aiming" },
-      "narration": "उसने नदी के किनारे एक शिकारी को देखा था, जो पानी में हलचल होते ही हमला करने वाला था।"
+      "shepherd": { "x": 280, "toX": 280, "y": 1370, "state": "pleading" },
+      "villagers": { "x": 780, "toX": 660, "y": 1360, "state": "angry" },
+      "sheepList": [
+        { "x": 160, "y": 1415, "state": "grazing" }
+      ],
+      "narration": "सबको लगता, लड़का बस उन्हें परेशान कर रहा है।"
     },
     {
-      "id": "ts9",
-      "title": "मौत का नाटक",
+      "id": "sw4",
+      "title": "अनदेखा सच",
       "mood": "tense",
-      "camera": "river-wide",
-      "showRiver": true,
-      "riverRock": true,
-      "suspense": 0.72,
+      "camera": "shepherd-closeup",
+      "suspense": 0.7,
+      "rate": "-7%",
+      "pitch": "-4Hz",
+      "shepherd": { "x": 350, "toX": 350, "y": 1370, "state": "emotional" },
+      "narration": "लेकिन एक बात किसी ने नहीं देखी…"
+    },
+    {
+      "id": "sw5",
+      "title": "झाड़ियों का साया",
+      "mood": "night",
+      "camera": "wolf-prowl",
+      "suspense": 0.85,
+      "rate": "-5%",
+      "pitch": "-2Hz",
+      "bush": true,
+      "wolf": { "x": 780, "toX": 890, "y": 1350, "state": "fleeing", "flip": true },
+      "sheepList": [
+        { "x": 220, "y": 1420, "state": "alert" },
+        { "x": 390, "y": 1400, "state": "alert" }
+      ],
+      "narration": "हर बार जब गाँववाले उसकी आवाज़ सुनकर आते, झाड़ियों में छिपा भेड़िया वहाँ से गायब हो जाता था।"
+    },
+    {
+      "id": "sw6",
+      "title": "अकेलापन",
+      "mood": "golden",
+      "camera": "shepherd-closeup",
       "rate": "-6%",
       "pitch": "-3Hz",
-      "riverTurtle": { "x": 395, "toX": 395, "y": 1448, "state": "motionless" },
-      "scorpion": { "x": 775, "toX": 775, "y": 1390, "state": "shocked", "flip": true },
-      "riverHunter": { "x": 870, "toX": 870, "y": 1165, "state": "aiming" },
-      "narration": "इसलिए, कछुए ने मरे होने का नाटक किया।"
+      "shepherd": { "x": 330, "toX": 330, "y": 1370, "state": "pleading" },
+      "villagers": { "x": 760, "toX": 940, "y": 1360, "state": "ignoring" },
+      "narration": "लड़का कई बार समझाने की कोशिश करता, लेकिन अब उसकी बात सुनने वाला कोई नहीं था।"
     },
     {
-      "id": "ts10",
-      "title": "टला खतरा",
-      "mood": "golden",
-      "camera": "river-wide",
-      "showRiver": true,
-      "riverRock": true,
-      "suspense": 0.15,
+      "id": "sw7",
+      "title": "खतरे की वापसी",
+      "mood": "night",
+      "camera": "wolf-prowl",
+      "suspense": 0.9,
       "rate": "-3%",
-      "pitch": "+1Hz",
-      "riverTurtle": { "x": 405, "toX": 405, "y": 1448, "state": "peeking" },
-      "scorpion": { "x": 775, "toX": 775, "y": 1390, "state": "regretful", "flip": true },
-      "riverHunter": { "x": 875, "toX": 1180, "y": 1165, "state": "leaving" },
-      "narration": "शिकारी उसे मरा हुआ समझकर, वहाँ से चला गया।"
+      "pitch": "+2Hz",
+      "wolf": { "x": 810, "toX": 710, "y": 1350, "state": "snarling", "flip": true },
+      "shepherd": { "x": 290, "toX": 290, "y": 1370, "state": "panicked" },
+      "sheepList": [
+        { "x": 180, "y": 1410, "state": "alert" },
+        { "x": 420, "y": 1410, "state": "alert" }
+      ],
+      "narration": "एक दिन भेड़िया फिर आया। लड़के ने आवाज़ लगाई… मगर इस बार गाँव से कोई नहीं आया।"
     },
     {
-      "id": "ts11",
-      "title": "बुद्धिमानी की बात",
+      "id": "sw8",
+      "title": "गाँव की ओर दौड़",
       "mood": "golden",
-      "camera": "turtle-closeup",
-      "showRiver": true,
-      "riverRock": true,
-      "rate": "-5%",
-      "pitch": "+0Hz",
-      "riverTurtle": { "x": 420, "toX": 430, "y": 1445, "state": "wise-talking" },
-      "scorpion": { "x": 775, "toX": 775, "y": 1390, "state": "shocked", "flip": true },
-      "bubble": { "text": "ताकत नहीं, दिमाग लगाना पड़ता है!", "x": 540, "y": 1120 },
-      "narration": "कुछ देर बाद कछुए ने आँखें खोलीं और बिच्छू से कहा, \"कभी-कभी बचने के लिए अपनी ताकत नहीं, दिमाग लगाना पड़ता है।\""
+      "camera": "village-escape",
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "shepherd": { "x": 260, "toX": 790, "y": 1370, "state": "running" },
+      "sheepList": [
+        { "x": 140, "y": 1410, "state": "running" },
+        { "x": 210, "y": 1425, "state": "running" },
+        { "x": 320, "y": 1395, "state": "running" }
+      ],
+      "narration": "तब लड़का खुद अपनी भेड़ों को लेकर गाँव की तरफ भागा।"
     },
     {
-      "id": "ts12",
-      "title": "असली सीख",
-      "mood": "dawn",
-      "camera": "river-wide",
-      "showRiver": true,
-      "riverRock": true,
-      "isMoralEnd": true,
-      "rate": "-7%",
+      "id": "sw9",
+      "title": "खौफ़नाक सच्चाई",
+      "mood": "golden",
+      "camera": "shepherd-wide",
+      "suspense": 0.45,
+      "rate": "-6%",
       "pitch": "-2Hz",
-      "riverTurtle": { "x": 420, "toX": 440, "y": 1445, "state": "wise-talking" },
-      "scorpion": { "x": 775, "toX": 765, "y": 1390, "state": "humble", "flip": true },
-      "narration": "उस दिन बिच्छू ने भी समझ लिया, कि हर शांत इंसान कमजोर नहीं होता।"
+      "shepherd": { "x": 350, "toX": 350, "y": 1370, "state": "panicked" },
+      "villagers": { "x": 780, "toX": 710, "y": 1360, "state": "realizing" },
+      "sheepList": [
+        { "x": 190, "y": 1410, "state": "alert" }
+      ],
+      "narration": "और जब गाँववालों ने उसे डरा हुआ देखा, तब उन्हें पहली बार एहसास हुआ…"
+    },
+    {
+      "id": "sw10",
+      "title": "कथा का मर्म",
+      "mood": "golden",
+      "camera": "shepherd-closeup",
+      "isMoralEnd": true,
+      "rate": "-8%",
+      "pitch": "-3Hz",
+      "shepherd": { "x": 360, "toX": 360, "y": 1370, "state": "emotional" },
+      "villagers": { "x": 750, "toX": 730, "y": 1360, "state": "realizing" },
+      "narration": "जिसे वो झूठा समझ रहे थे, वो तो हर बार उन्हें एक सच्चाई बताने की कोशिश कर रहा था।"
     }
   ]
 }
