@@ -20,6 +20,7 @@ import {
   FoxState,
   GoldenFishState,
   HenState,
+  KingState,
   MerchantState,
   MynaState,
   ParrotState,
@@ -33,6 +34,7 @@ import {
   TimelineData,
   TortoiseState,
   VillagersState,
+  WifeState,
   WolfState,
 } from '../types';
 import { Captions } from '../components/Captions';
@@ -68,10 +70,14 @@ import {
   MerchantPuppet,
 } from './GoldenHenStory';
 import {
+  CruelKingPuppet,
+  FishermanHut,
   FishingNetProp,
   FishermanPuppet,
   GoldCoinsProp,
   GoldenFishPuppet,
+  PalaceProp,
+  WifePuppet,
 } from './GoldenFishStory';
 
 loadFont('normal', {
@@ -235,11 +241,15 @@ const StoryScene: React.FC<{
 
   const fisherman = scene.fisherman;
   const goldenFish = scene.goldenFish;
+  const wife = scene.wife;
+  const king = scene.king;
   const fishermanX = fisherman ? interpolate(frame, [0, dur], [fisherman.x, fisherman.toX ?? fisherman.x]) : 360;
   const goldenFishX = goldenFish ? interpolate(frame, [0, dur], [goldenFish.x, goldenFish.toX ?? goldenFish.x]) : 720;
   const goldenFishY = goldenFish ? interpolate(frame, [0, dur], [goldenFish.y, goldenFish.toY ?? goldenFish.y]) : 1440;
+  const wifeX = wife ? interpolate(frame, [0, dur], [wife.x, wife.toX ?? wife.x]) : 720;
+  const kingX = king ? interpolate(frame, [0, dur], [king.x, king.toX ?? king.x]) : 750;
 
-  const isGoldenFishStory = Boolean(fisherman || goldenFish || scene.fishingNet || scene.goldCoins);
+  const isGoldenFishStory = Boolean(fisherman || goldenFish || wife || king || scene.fishingNet || scene.goldCoins || scene.hut || scene.palace);
   const isGoldenHenStory = !isGoldenFishStory && Boolean(farmer || merchant || hen || scene.coop || scene.goldenEgg);
   const isShepherdStory = !isGoldenFishStory && !isGoldenHenStory && Boolean(shepherd || wolf || sheepList || villagers);
   const isTurtleScorpionScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
@@ -278,6 +288,8 @@ const StoryScene: React.FC<{
       >
         {isGoldenFishStory ? (
           <>
+            {scene.hut ? <FishermanHut x={230} y={1350} /> : null}
+            {scene.palace ? <PalaceProp x={540} y={1300} scale={1.05} /> : null}
             {scene.riverRock ? <RiverRock x={785} y={1450} /> : null}
             {scene.goldCoins ? <GoldCoinsProp x={scene.goldCoins.x} y={scene.goldCoins.y} /> : null}
             {scene.fishingNet ? (
@@ -293,6 +305,22 @@ const StoryScene: React.FC<{
                 y={merchant.y}
                 flip={merchant.flip ?? false}
                 state={merchant.state as MerchantState}
+              />
+            ) : null}
+            {king ? (
+              <CruelKingPuppet
+                x={kingX}
+                y={king.y}
+                flip={king.flip ?? false}
+                state={king.state as KingState}
+              />
+            ) : null}
+            {wife ? (
+              <WifePuppet
+                x={wifeX}
+                y={wife.y}
+                flip={wife.flip ?? false}
+                state={wife.state as WifeState}
               />
             ) : null}
             {fisherman ? (
