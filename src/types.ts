@@ -17,8 +17,10 @@ export type WolfState = 'hidden' | 'prowling' | 'snarling' | 'fleeing';
 export type SheepState = 'grazing' | 'alert' | 'running';
 export type VillagersState = 'running-in' | 'angry' | 'ignoring' | 'realizing';
 export type FarmerState = 'happy' | 'worried' | 'suspicious' | 'pretend-cry' | 'peeking' | 'relieved' | 'kind';
-export type MerchantState = 'greedy' | 'threatening' | 'angry' | 'leaving';
+export type MerchantState = 'greedy' | 'threatening' | 'angry' | 'leaving' | 'tempting' | 'mocking';
 export type HenState = 'laying' | 'happy' | 'scared' | 'hidden';
+export type FishermanState = 'sad' | 'surprised' | 'tempted' | 'releasing' | 'grateful' | 'happy';
+export type GoldenFishState = 'trapped' | 'pleading' | 'swimming' | 'gifting';
 export type CrowState =
   | 'thirsty'
   | 'flying'
@@ -152,6 +154,27 @@ export interface SceneItem {
   };
   coop?: boolean;
   goldenEgg?: { x: number; y: number };
+  fisherman?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  goldenFish?: {
+    x: number;
+    toX?: number;
+    y: number;
+    toY?: number;
+    state: string;
+    flip?: boolean;
+  };
+  fishingNet?: {
+    x: number;
+    y: number;
+    withTreasure?: boolean;
+  };
+  goldCoins?: { x: number; y: number };
   rabbit?: CharacterPlacement;
   tortoise?: CharacterPlacement;
   crow?: CharacterPlacement;

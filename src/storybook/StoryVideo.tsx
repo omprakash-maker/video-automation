@@ -16,7 +16,9 @@ import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari'
 import {
   CrowState,
   FarmerState,
+  FishermanState,
   FoxState,
+  GoldenFishState,
   HenState,
   MerchantState,
   MynaState,
@@ -65,6 +67,12 @@ import {
   HenCoop,
   MerchantPuppet,
 } from './GoldenHenStory';
+import {
+  FishingNetProp,
+  FishermanPuppet,
+  GoldCoinsProp,
+  GoldenFishPuppet,
+} from './GoldenFishStory';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -153,6 +161,10 @@ const resolveCamera = (camera: string | undefined, frame: number, dur: number) =
       return { scale: interpolate(frame, [0, dur], [1.24, 1.4]), x: -110, y: -110, rotate: 0 };
     case 'hen-closeup':
       return { scale: interpolate(frame, [0, dur], [1.28, 1.48]), x: -75, y: -180, rotate: 0 };
+    case 'fish-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.32, 1.5]), x: -110, y: -290, rotate: 0 };
+    case 'fisherman-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.26, 1.44]), x: 95, y: -120, rotate: 0 };
     case 'crowd-pan':
       return { scale: 1.06, x: interpolate(frame, [0, dur], [-36, 36]), y: 0, rotate: 0 };
     case 'action-pan-right':
@@ -221,12 +233,19 @@ const StoryScene: React.FC<{
   const henX = hen ? interpolate(frame, [0, dur], [hen.x, hen.toX ?? hen.x]) : 540;
   const henY = hen ? hen.y : 1425;
 
-  const isGoldenHenStory = Boolean(farmer || merchant || hen || scene.coop || scene.goldenEgg);
-  const isShepherdStory = !isGoldenHenStory && Boolean(shepherd || wolf || sheepList || villagers);
-  const isTurtleScorpionScene = !isGoldenHenStory && !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
-  const isParrotMynaScene = !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
-  const isFoxScene = !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
-  const isCrowPotScene = !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
+  const fisherman = scene.fisherman;
+  const goldenFish = scene.goldenFish;
+  const fishermanX = fisherman ? interpolate(frame, [0, dur], [fisherman.x, fisherman.toX ?? fisherman.x]) : 360;
+  const goldenFishX = goldenFish ? interpolate(frame, [0, dur], [goldenFish.x, goldenFish.toX ?? goldenFish.x]) : 720;
+  const goldenFishY = goldenFish ? interpolate(frame, [0, dur], [goldenFish.y, goldenFish.toY ?? goldenFish.y]) : 1440;
+
+  const isGoldenFishStory = Boolean(fisherman || goldenFish || scene.fishingNet || scene.goldCoins);
+  const isGoldenHenStory = !isGoldenFishStory && Boolean(farmer || merchant || hen || scene.coop || scene.goldenEgg);
+  const isShepherdStory = !isGoldenFishStory && !isGoldenHenStory && Boolean(shepherd || wolf || sheepList || villagers);
+  const isTurtleScorpionScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
+  const isParrotMynaScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
+  const isFoxScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
+  const isCrowPotScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
   const stickProgress =
     scene.pot?.showStick && scene.pot?.stickProgress === undefined
       ? interpolate(frame, [0, dur], [0.1, 0.95])
@@ -257,7 +276,43 @@ const StoryScene: React.FC<{
         storm={Boolean(scene.storm)}
         suspense={scene.suspense || 0}
       >
-        {isGoldenHenStory ? (
+        {isGoldenFishStory ? (
+          <>
+            {scene.riverRock ? <RiverRock x={785} y={1450} /> : null}
+            {scene.goldCoins ? <GoldCoinsProp x={scene.goldCoins.x} y={scene.goldCoins.y} /> : null}
+            {scene.fishingNet ? (
+              <FishingNetProp
+                x={scene.fishingNet.x}
+                y={scene.fishingNet.y}
+                withTreasure={Boolean(scene.fishingNet.withTreasure)}
+              />
+            ) : null}
+            {merchant ? (
+              <MerchantPuppet
+                x={merchantX}
+                y={merchant.y}
+                flip={merchant.flip ?? false}
+                state={merchant.state as MerchantState}
+              />
+            ) : null}
+            {fisherman ? (
+              <FishermanPuppet
+                x={fishermanX}
+                y={fisherman.y}
+                flip={fisherman.flip ?? false}
+                state={fisherman.state as FishermanState}
+              />
+            ) : null}
+            {goldenFish ? (
+              <GoldenFishPuppet
+                x={goldenFishX}
+                y={goldenFishY}
+                flip={goldenFish.flip ?? false}
+                state={goldenFish.state as GoldenFishState}
+              />
+            ) : null}
+          </>
+        ) : isGoldenHenStory ? (
           <>
             {scene.coop ? <HenCoop x={240} y={1360} /> : null}
             {scene.goldenEgg ? <GoldenEgg x={scene.goldenEgg.x} y={scene.goldenEgg.y} /> : null}
