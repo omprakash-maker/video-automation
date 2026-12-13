@@ -1,9 +1,9 @@
 {
   "meta": {
-    "title": "सच्चा चरवाहा और भेड़िया",
+    "title": "सोने का अंडा देने वाली मुर्गी",
     "brandHandle": "@OPG",
-    "moralHeading": "सच्चाई:",
-    "moralText": "हर आवाज़ झूठ नहीं होती।",
+    "moralHeading": "सच्ची हिफ़ाज़त:",
+    "moralText": "खुद पर इल्ज़ाम लेकर भी अपनों की जान बचाना।",
     "fps": 30,
     "width": 1080,
     "height": 1920
@@ -16,149 +16,128 @@
   "voice": {
     "provider": "edge-tts",
     "voiceName": "hi-IN-MadhurNeural",
-    "rate": "-4%",
-    "pitch": "-2Hz"
+    "rate": "-3%",
+    "pitch": "-1Hz"
   },
   "scenes": [
     {
-      "id": "sw1",
-      "title": "एक गलतफहमी",
-      "mood": "tense",
-      "camera": "shepherd-wide",
-      "suspense": 0.5,
-      "rate": "-5%",
-      "pitch": "-2Hz",
-      "shepherd": { "x": 340, "toX": 340, "y": 1370, "state": "emotional" },
-      "sheepList": [
-        { "x": 190, "y": 1410, "state": "grazing" },
-        { "x": 480, "y": 1425, "state": "grazing" },
-        { "x": 640, "y": 1395, "state": "grazing" }
-      ],
-      "narration": "जिस लड़के को पूरा गाँव झूठा और आलसी समझता था, असल में वो झूठ बोल ही नहीं रहा था।"
+      "id": "gh1",
+      "title": "अधूरा सच",
+      "mood": "night",
+      "camera": "farmer-closeup",
+      "suspense": 0.75,
+      "rate": "-6%",
+      "pitch": "-3Hz",
+      "coop": true,
+      "farmer": { "x": 360, "toX": 370, "y": 1350, "state": "suspicious" },
+      "hen": { "x": 620, "toX": 620, "y": 1415, "state": "scared", "flip": true },
+      "narration": "सबने सुना है कि लालच में किसान ने अपनी सोने का अंडा देने वाली मुर्गी मार डाली… लेकिन उस रात उसने चाकू क्यों उठाया था?"
     },
     {
-      "id": "sw2",
-      "title": "भेड़िया आया",
+      "id": "gh2",
+      "title": "सोने का अंडा",
       "mood": "golden",
-      "camera": "shepherd-closeup",
-      "rate": "+2%",
-      "pitch": "+3Hz",
-      "shepherd": { "x": 360, "toX": 380, "y": 1370, "state": "shouting" },
-      "sheepList": [
-        { "x": 190, "y": 1410, "state": "alert" },
-        { "x": 580, "y": 1410, "state": "alert" }
-      ],
-      "narration": "जब भी वो चिल्लाता, भेड़िया आया! भेड़िया आया! गाँववाले दौड़कर पहुँचते… लेकिन वहाँ कोई भेड़िया नहीं मिलता।"
+      "camera": "hen-closeup",
+      "rate": "+0%",
+      "pitch": "+1Hz",
+      "coop": true,
+      "farmer": { "x": 360, "toX": 375, "y": 1350, "state": "happy" },
+      "hen": { "x": 625, "toX": 625, "y": 1415, "state": "laying", "flip": true },
+      "goldenEgg": { "x": 540, "y": 1435 },
+      "narration": "हर सुबह उसकी मुर्गी एक सोने का अंडा देती थी।"
     },
     {
-      "id": "sw3",
-      "title": "गाँववालों का गुस्सा",
+      "id": "gh3",
+      "title": "लालची सेठ की नज़र",
       "mood": "tense",
-      "camera": "villagers-run",
-      "rate": "-4%",
+      "camera": "merchant-closeup",
+      "suspense": 0.45,
+      "rate": "-3%",
       "pitch": "-2Hz",
-      "shepherd": { "x": 280, "toX": 280, "y": 1370, "state": "pleading" },
-      "villagers": { "x": 780, "toX": 660, "y": 1360, "state": "angry" },
-      "sheepList": [
-        { "x": 160, "y": 1415, "state": "grazing" }
-      ],
-      "narration": "सबको लगता, लड़का बस उन्हें परेशान कर रहा है।"
+      "coop": true,
+      "hen": { "x": 450, "toX": 450, "y": 1415, "state": "happy" },
+      "goldenEgg": { "x": 530, "y": 1435 },
+      "merchant": { "x": 790, "toX": 740, "y": 1350, "state": "greedy", "flip": true },
+      "narration": "लेकिन गाँव के लालची सेठ को यह राज़ पता चल गया।"
     },
     {
-      "id": "sw4",
-      "title": "अनदेखा सच",
+      "id": "gh4",
+      "title": "सेठ की धमकी",
       "mood": "tense",
-      "camera": "shepherd-closeup",
-      "suspense": 0.7,
+      "camera": "crowd-pan",
+      "suspense": 0.65,
+      "rate": "+2%",
+      "pitch": "+2Hz",
+      "coop": true,
+      "farmer": { "x": 340, "toX": 340, "y": 1350, "state": "worried" },
+      "merchant": { "x": 730, "toX": 690, "y": 1350, "state": "threatening", "flip": true },
+      "bubble": { "text": "कल सुबह मुर्गी मेरी होगी!", "x": 660, "y": 1030 },
+      "narration": "उसने किसान को धमकी दी कि कल सुबह वह मुर्गी छीन लेगा।"
+    },
+    {
+      "id": "gh5",
+      "title": "अँधेरी रात का फ़ैसला",
+      "mood": "night",
+      "camera": "suspense-reveal",
+      "suspense": 0.85,
       "rate": "-7%",
       "pitch": "-4Hz",
-      "shepherd": { "x": 350, "toX": 350, "y": 1370, "state": "emotional" },
-      "narration": "लेकिन एक बात किसी ने नहीं देखी…"
-    },
-    {
-      "id": "sw5",
-      "title": "झाड़ियों का साया",
-      "mood": "night",
-      "camera": "wolf-prowl",
-      "suspense": 0.85,
-      "rate": "-5%",
-      "pitch": "-2Hz",
+      "coop": true,
+      "farmer": { "x": 380, "toX": 400, "y": 1350, "state": "suspicious" },
       "bush": true,
-      "wolf": { "x": 780, "toX": 890, "y": 1350, "state": "fleeing", "flip": true },
-      "sheepList": [
-        { "x": 220, "y": 1420, "state": "alert" },
-        { "x": 390, "y": 1400, "state": "alert" }
-      ],
-      "narration": "हर बार जब गाँववाले उसकी आवाज़ सुनकर आते, झाड़ियों में छिपा भेड़िया वहाँ से गायब हो जाता था।"
+      "narration": "उसी रात किसान ने अँधेरे में चाकू उठाया… और सबको लगा, वह लालच में अंधा हो गया है।"
     },
     {
-      "id": "sw6",
-      "title": "अकेलापन",
+      "id": "gh6",
+      "title": "झूठा मातम",
+      "mood": "dawn",
+      "camera": "wide-zoom-in",
+      "rate": "-4%",
+      "pitch": "-1Hz",
+      "coop": true,
+      "farmer": { "x": 360, "toX": 360, "y": 1350, "state": "pretend-cry" },
+      "merchant": { "x": 740, "toX": 710, "y": 1350, "state": "angry", "flip": true },
+      "bubble": { "text": "मेरी मुर्गी मर गई!", "x": 370, "y": 1030 },
+      "narration": "अगली सुबह सेठ पहुँचा, तो किसान ने रोकर कहा— मेरी मुर्गी मर गई।"
+    },
+    {
+      "id": "gh7",
+      "title": "सेठ की वापसी",
+      "mood": "sunny",
+      "camera": "action-pan-right",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "coop": true,
+      "farmer": { "x": 340, "toX": 340, "y": 1350, "state": "peeking" },
+      "merchant": { "x": 680, "toX": 880, "y": 1350, "state": "leaving" },
+      "narration": "सेठ खाली हाथ लौट गया।"
+    },
+    {
+      "id": "gh8",
+      "title": "झाड़ियों में छिपा सच",
       "mood": "golden",
-      "camera": "shepherd-closeup",
-      "rate": "-6%",
-      "pitch": "-3Hz",
-      "shepherd": { "x": 330, "toX": 330, "y": 1370, "state": "pleading" },
-      "villagers": { "x": 760, "toX": 940, "y": 1360, "state": "ignoring" },
-      "narration": "लड़का कई बार समझाने की कोशिश करता, लेकिन अब उसकी बात सुनने वाला कोई नहीं था।"
-    },
-    {
-      "id": "sw7",
-      "title": "खतरे की वापसी",
-      "mood": "night",
-      "camera": "wolf-prowl",
-      "suspense": 0.9,
-      "rate": "-3%",
+      "camera": "low-angle-bush",
+      "rate": "+1%",
       "pitch": "+2Hz",
-      "wolf": { "x": 810, "toX": 710, "y": 1350, "state": "snarling", "flip": true },
-      "shepherd": { "x": 290, "toX": 290, "y": 1370, "state": "panicked" },
-      "sheepList": [
-        { "x": 180, "y": 1410, "state": "alert" },
-        { "x": 420, "y": 1410, "state": "alert" }
-      ],
-      "narration": "एक दिन भेड़िया फिर आया। लड़के ने आवाज़ लगाई… मगर इस बार गाँव से कोई नहीं आया।"
+      "farmer": { "x": 390, "toX": 450, "y": 1350, "state": "relieved" },
+      "hen": { "x": 740, "toX": 610, "y": 1415, "state": "happy", "flip": true },
+      "bush": true,
+      "narration": "तभी किसान ने झाड़ियों में सुरक्षित छिपी मुर्गी को बाहर निकाला।"
     },
     {
-      "id": "sw8",
-      "title": "गाँव की ओर दौड़",
+      "id": "gh9",
+      "title": "सच्ची हिफ़ाज़त",
       "mood": "golden",
-      "camera": "village-escape",
-      "rate": "+2%",
-      "pitch": "+2Hz",
-      "shepherd": { "x": 260, "toX": 790, "y": 1370, "state": "running" },
-      "sheepList": [
-        { "x": 140, "y": 1410, "state": "running" },
-        { "x": 210, "y": 1425, "state": "running" },
-        { "x": 320, "y": 1395, "state": "running" }
-      ],
-      "narration": "तब लड़का खुद अपनी भेड़ों को लेकर गाँव की तरफ भागा।"
-    },
-    {
-      "id": "sw9",
-      "title": "खौफ़नाक सच्चाई",
-      "mood": "golden",
-      "camera": "shepherd-wide",
-      "suspense": 0.45,
-      "rate": "-6%",
-      "pitch": "-2Hz",
-      "shepherd": { "x": 350, "toX": 350, "y": 1370, "state": "panicked" },
-      "villagers": { "x": 780, "toX": 710, "y": 1360, "state": "realizing" },
-      "sheepList": [
-        { "x": 190, "y": 1410, "state": "alert" }
-      ],
-      "narration": "और जब गाँववालों ने उसे डरा हुआ देखा, तब उन्हें पहली बार एहसास हुआ…"
-    },
-    {
-      "id": "sw10",
-      "title": "कथा का मर्म",
-      "mood": "golden",
-      "camera": "shepherd-closeup",
+      "camera": "wide-zoom-out",
       "isMoralEnd": true,
-      "rate": "-8%",
-      "pitch": "-3Hz",
-      "shepherd": { "x": 360, "toX": 360, "y": 1370, "state": "emotional" },
-      "villagers": { "x": 750, "toX": 730, "y": 1360, "state": "realizing" },
-      "narration": "जिसे वो झूठा समझ रहे थे, वो तो हर बार उन्हें एक सच्चाई बताने की कोशिश कर रहा था।"
+      "suspense": 0.7,
+      "rate": "-5%",
+      "pitch": "+1Hz",
+      "coop": true,
+      "farmer": { "x": 380, "toX": 380, "y": 1350, "state": "kind" },
+      "hen": { "x": 580, "toX": 580, "y": 1415, "state": "happy", "flip": true },
+      "goldenEgg": { "x": 690, "y": 1435 },
+      "narration": "उसने मुर्गी को नहीं मारा था… बल्कि खुद पर लालच का इल्ज़ाम लेकर उसकी जान बचाई थी।"
     }
   ]
 }

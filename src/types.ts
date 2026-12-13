@@ -16,6 +16,9 @@ export type ShepherdState = 'standing' | 'shouting' | 'pleading' | 'panicked' | 
 export type WolfState = 'hidden' | 'prowling' | 'snarling' | 'fleeing';
 export type SheepState = 'grazing' | 'alert' | 'running';
 export type VillagersState = 'running-in' | 'angry' | 'ignoring' | 'realizing';
+export type FarmerState = 'happy' | 'worried' | 'suspicious' | 'pretend-cry' | 'peeking' | 'relieved' | 'kind';
+export type MerchantState = 'greedy' | 'threatening' | 'angry' | 'leaving';
+export type HenState = 'laying' | 'happy' | 'scared' | 'hidden';
 export type CrowState =
   | 'thirsty'
   | 'flying'
@@ -126,6 +129,29 @@ export interface SceneItem {
     y: number;
     state: string;
   };
+  farmer?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  merchant?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  hen?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  coop?: boolean;
+  goldenEgg?: { x: number; y: number };
   rabbit?: CharacterPlacement;
   tortoise?: CharacterPlacement;
   crow?: CharacterPlacement;

@@ -15,7 +15,10 @@ import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari'
 
 import {
   CrowState,
+  FarmerState,
   FoxState,
+  HenState,
+  MerchantState,
   MynaState,
   ParrotState,
   RabbitState,
@@ -55,6 +58,13 @@ import {
   VillagersGroup,
   WolfPuppet,
 } from './ShepherdStory';
+import {
+  FarmerPuppet,
+  GoldenEgg,
+  GoldenHenPuppet,
+  HenCoop,
+  MerchantPuppet,
+} from './GoldenHenStory';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -137,6 +147,12 @@ const resolveCamera = (camera: string | undefined, frame: number, dur: number) =
       return { scale: interpolate(frame, [0, dur], [1.08, 1.22]), x: -60, y: -30, rotate: 0 };
     case 'suspense-reveal':
       return { scale: interpolate(frame, [0, dur], [1.05, 1.26]), x: -45, y: -40, rotate: interpolate(frame, [0, dur], [0, -1.5]) };
+    case 'farmer-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.26, 1.44]), x: 85, y: -115, rotate: 0 };
+    case 'merchant-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.24, 1.4]), x: -110, y: -110, rotate: 0 };
+    case 'hen-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.28, 1.48]), x: -75, y: -180, rotate: 0 };
     case 'crowd-pan':
       return { scale: 1.06, x: interpolate(frame, [0, dur], [-36, 36]), y: 0, rotate: 0 };
     case 'action-pan-right':
@@ -197,11 +213,20 @@ const StoryScene: React.FC<{
   const shepherdY = shepherd ? interpolate(frame, [0, dur], [shepherd.y, shepherd.toY ?? shepherd.y]) : 1380;
   const villagersX = villagers ? interpolate(frame, [0, dur], [villagers.x, villagers.toX ?? villagers.x]) : 780;
 
-  const isShepherdStory = Boolean(shepherd || wolf || sheepList || villagers);
-  const isTurtleScorpionScene = !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
-  const isParrotMynaScene = !isShepherdStory && !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
-  const isFoxScene = !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
-  const isCrowPotScene = !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
+  const farmer = scene.farmer;
+  const merchant = scene.merchant;
+  const hen = scene.hen;
+  const farmerX = farmer ? interpolate(frame, [0, dur], [farmer.x, farmer.toX ?? farmer.x]) : 360;
+  const merchantX = merchant ? interpolate(frame, [0, dur], [merchant.x, merchant.toX ?? merchant.x]) : 740;
+  const henX = hen ? interpolate(frame, [0, dur], [hen.x, hen.toX ?? hen.x]) : 540;
+  const henY = hen ? hen.y : 1425;
+
+  const isGoldenHenStory = Boolean(farmer || merchant || hen || scene.coop || scene.goldenEgg);
+  const isShepherdStory = !isGoldenHenStory && Boolean(shepherd || wolf || sheepList || villagers);
+  const isTurtleScorpionScene = !isGoldenHenStory && !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
+  const isParrotMynaScene = !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
+  const isFoxScene = !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
+  const isCrowPotScene = !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
   const stickProgress =
     scene.pot?.showStick && scene.pot?.stickProgress === undefined
       ? interpolate(frame, [0, dur], [0.1, 0.95])
@@ -232,7 +257,37 @@ const StoryScene: React.FC<{
         storm={Boolean(scene.storm)}
         suspense={scene.suspense || 0}
       >
-        {isShepherdStory ? (
+        {isGoldenHenStory ? (
+          <>
+            {scene.coop ? <HenCoop x={240} y={1360} /> : null}
+            {scene.goldenEgg ? <GoldenEgg x={scene.goldenEgg.x} y={scene.goldenEgg.y} /> : null}
+            {hen ? (
+              <GoldenHenPuppet
+                x={henX}
+                y={henY}
+                flip={hen.flip ?? false}
+                state={hen.state as HenState}
+              />
+            ) : null}
+            {scene.bush ? <BerryBush x={770} y={1405} scale={1.15} /> : null}
+            {merchant ? (
+              <MerchantPuppet
+                x={merchantX}
+                y={merchant.y}
+                flip={merchant.flip ?? false}
+                state={merchant.state as MerchantState}
+              />
+            ) : null}
+            {farmer ? (
+              <FarmerPuppet
+                x={farmerX}
+                y={farmer.y}
+                flip={farmer.flip ?? false}
+                state={farmer.state as FarmerState}
+              />
+            ) : null}
+          </>
+        ) : isShepherdStory ? (
           <>
             {sheepList?.map((s, idx) => (
               <SheepPuppet key={idx} x={s.x} y={s.y} state={(s.state as SheepState) || 'grazing'} />
