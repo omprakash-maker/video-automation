@@ -14,12 +14,15 @@ import { slide } from '@remotion/transitions/slide';
 import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari';
 
 import {
+  AntsState,
+  CrittersState,
   CrowState,
   ElderState,
   FarmerState,
   FishermanState,
   FoxState,
   GoldenFishState,
+  GrasshopperState,
   HenState,
   KingState,
   MerchantState,
@@ -87,6 +90,13 @@ import {
   OrphanPuppet,
   WorkshopProp,
 } from './StoneHeartStory';
+import {
+  AntsGroupPuppet,
+  CrittersGroupPuppet,
+  FoodPileProp,
+  GrasshopperPuppet,
+  WinterSnowOverlay,
+} from './GrasshopperAntStory';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -183,6 +193,12 @@ const resolveCamera = (camera: string | undefined, frame: number, dur: number) =
       return { scale: interpolate(frame, [0, dur], [1.3, 1.5]), x: 80, y: -125, rotate: 0 };
     case 'orphan-closeup':
       return { scale: interpolate(frame, [0, dur], [1.32, 1.52]), x: -90, y: -200, rotate: 0 };
+    case 'grasshopper-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.28, 1.46]), x: 90, y: -140, rotate: 0 };
+    case 'ants-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.28, 1.48]), x: -90, y: -175, rotate: 0 };
+    case 'critters-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.28, 1.46]), x: -80, y: -165, rotate: 0 };
     case 'crowd-pan':
       return { scale: 1.06, x: interpolate(frame, [0, dur], [-36, 36]), y: 0, rotate: 0 };
     case 'action-pan-right':
@@ -266,13 +282,21 @@ const StoryScene: React.FC<{
   const elderX = elder ? interpolate(frame, [0, dur], [elder.x, elder.toX ?? elder.x]) : 360;
   const orphanX = orphan ? interpolate(frame, [0, dur], [orphan.x, orphan.toX ?? orphan.x]) : 720;
 
-  const isStoneHeartStory = Boolean(elder || orphan || scene.medicineLedger || scene.workshop);
-  const isGoldenFishStory = !isStoneHeartStory && Boolean(fisherman || goldenFish || wife || king || scene.fishingNet || scene.goldCoins || scene.hut || scene.palace);
-  const isGoldenHenStory = !isStoneHeartStory && !isGoldenFishStory && Boolean(farmer || merchant || hen || scene.coop || scene.goldenEgg);
-  const isShepherdStory = !isStoneHeartStory && !isGoldenFishStory && !isGoldenHenStory && Boolean(shepherd || wolf || sheepList || villagers);
-  const isTurtleScorpionScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
-  const isParrotMynaScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
-  const isFoxScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
+  const grasshopper = scene.grasshopper;
+  const ants = scene.ants;
+  const critters = scene.critters;
+  const grasshopperX = grasshopper ? interpolate(frame, [0, dur], [grasshopper.x, grasshopper.toX ?? grasshopper.x]) : 360;
+  const antsX = ants ? interpolate(frame, [0, dur], [ants.x, ants.toX ?? ants.x]) : 720;
+  const crittersX = critters ? interpolate(frame, [0, dur], [critters.x, critters.toX ?? critters.x]) : 720;
+
+  const isGrasshopperAntStory = Boolean(grasshopper || ants || critters || scene.foodPile || scene.winterSnow);
+  const isStoneHeartStory = !isGrasshopperAntStory && Boolean(elder || orphan || scene.medicineLedger || scene.workshop);
+  const isGoldenFishStory = !isGrasshopperAntStory && !isStoneHeartStory && Boolean(fisherman || goldenFish || wife || king || scene.fishingNet || scene.goldCoins || scene.hut || scene.palace);
+  const isGoldenHenStory = !isGrasshopperAntStory && !isStoneHeartStory && !isGoldenFishStory && Boolean(farmer || merchant || hen || scene.coop || scene.goldenEgg);
+  const isShepherdStory = !isGrasshopperAntStory && !isStoneHeartStory && !isGoldenFishStory && !isGoldenHenStory && Boolean(shepherd || wolf || sheepList || villagers);
+  const isTurtleScorpionScene = !isGrasshopperAntStory && !isStoneHeartStory && !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
+  const isParrotMynaScene = !isGrasshopperAntStory && !isStoneHeartStory && !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
+  const isFoxScene = !isGrasshopperAntStory && !isStoneHeartStory && !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
   const isCrowPotScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && !isFoxScene && Boolean(crow || scene.pot);
   const stickProgress =
     scene.pot?.showStick && scene.pot?.stickProgress === undefined
@@ -304,7 +328,36 @@ const StoryScene: React.FC<{
         storm={Boolean(scene.storm)}
         suspense={scene.suspense || 0}
       >
-        {isStoneHeartStory ? (
+        {isGrasshopperAntStory ? (
+          <>
+            {scene.foodPile ? <FoodPileProp x={540} y={1425} scale={1.1} /> : null}
+            {critters ? (
+              <CrittersGroupPuppet
+                x={crittersX}
+                y={critters.y}
+                flip={critters.flip ?? false}
+                state={critters.state as CrittersState}
+              />
+            ) : null}
+            {ants ? (
+              <AntsGroupPuppet
+                x={antsX}
+                y={ants.y}
+                flip={ants.flip ?? false}
+                state={ants.state as AntsState}
+              />
+            ) : null}
+            {grasshopper ? (
+              <GrasshopperPuppet
+                x={grasshopperX}
+                y={grasshopper.y}
+                flip={grasshopper.flip ?? false}
+                state={grasshopper.state as GrasshopperState}
+              />
+            ) : null}
+            {scene.winterSnow ? <WinterSnowOverlay /> : null}
+          </>
+        ) : isStoneHeartStory ? (
           <>
             {scene.workshop ? <WorkshopProp x={540} y={1350} scale={1.1} /> : null}
             {scene.medicineLedger ? <MedicineLedgerProp x={scene.medicineLedger.x} y={scene.medicineLedger.y} scale={1.1} /> : null}

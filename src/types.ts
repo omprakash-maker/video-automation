@@ -25,6 +25,9 @@ export type WifeState = 'poor' | 'demanding' | 'queen' | 'emotional';
 export type KingState = 'cruel' | 'commanding';
 export type ElderState = 'stern' | 'working' | 'crying' | 'kind' | 'peeking';
 export type OrphanState = 'sick' | 'sad' | 'healed' | 'grateful';
+export type GrasshopperState = 'singing' | 'calm' | 'kind' | 'sharing' | 'cold' | 'pleading' | 'surprised' | 'grateful' | 'happy';
+export type AntsState = 'working' | 'mocking' | 'refusing' | 'surprised' | 'realizing';
+export type CrittersState = 'hungry' | 'bringing' | 'gifting' | 'happy';
 export type CrowState =
   | 'thirsty'
   | 'flying'
@@ -195,6 +198,29 @@ export interface SceneItem {
   };
   medicineLedger?: { x: number; y: number };
   workshop?: boolean;
+  grasshopper?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  ants?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  critters?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  foodPile?: boolean;
+  winterSnow?: boolean;
   wife?: {
     x: number;
     toX?: number;
