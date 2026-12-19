@@ -23,6 +23,8 @@ export type FishermanState = 'sad' | 'surprised' | 'tempted' | 'releasing' | 'gr
 export type GoldenFishState = 'trapped' | 'pleading' | 'swimming' | 'gifting' | 'disappearing';
 export type WifeState = 'poor' | 'demanding' | 'queen' | 'emotional';
 export type KingState = 'cruel' | 'commanding';
+export type ElderState = 'stern' | 'working' | 'crying' | 'kind' | 'peeking';
+export type OrphanState = 'sick' | 'sad' | 'healed' | 'grateful';
 export type CrowState =
   | 'thirsty'
   | 'flying'
@@ -177,6 +179,22 @@ export interface SceneItem {
     withTreasure?: boolean;
   };
   goldCoins?: { x: number; y: number };
+  elder?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  orphan?: {
+    x: number;
+    toX?: number;
+    y: number;
+    state: string;
+    flip?: boolean;
+  };
+  medicineLedger?: { x: number; y: number };
+  workshop?: boolean;
   wife?: {
     x: number;
     toX?: number;

@@ -15,6 +15,7 @@ import { fontFamily, loadFont } from '@remotion/google-fonts/NotoSansDevanagari'
 
 import {
   CrowState,
+  ElderState,
   FarmerState,
   FishermanState,
   FoxState,
@@ -23,6 +24,7 @@ import {
   KingState,
   MerchantState,
   MynaState,
+  OrphanState,
   ParrotState,
   RabbitState,
   RiverHunterState,
@@ -79,6 +81,12 @@ import {
   PalaceProp,
   WifePuppet,
 } from './GoldenFishStory';
+import {
+  ElderPuppet,
+  MedicineLedgerProp,
+  OrphanPuppet,
+  WorkshopProp,
+} from './StoneHeartStory';
 
 loadFont('normal', {
   weights: ['400', '700'],
@@ -171,6 +179,10 @@ const resolveCamera = (camera: string | undefined, frame: number, dur: number) =
       return { scale: interpolate(frame, [0, dur], [1.32, 1.5]), x: -110, y: -290, rotate: 0 };
     case 'fisherman-closeup':
       return { scale: interpolate(frame, [0, dur], [1.26, 1.44]), x: 95, y: -120, rotate: 0 };
+    case 'elder-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.3, 1.5]), x: 80, y: -125, rotate: 0 };
+    case 'orphan-closeup':
+      return { scale: interpolate(frame, [0, dur], [1.32, 1.52]), x: -90, y: -200, rotate: 0 };
     case 'crowd-pan':
       return { scale: 1.06, x: interpolate(frame, [0, dur], [-36, 36]), y: 0, rotate: 0 };
     case 'action-pan-right':
@@ -249,9 +261,15 @@ const StoryScene: React.FC<{
   const wifeX = wife ? interpolate(frame, [0, dur], [wife.x, wife.toX ?? wife.x]) : 720;
   const kingX = king ? interpolate(frame, [0, dur], [king.x, king.toX ?? king.x]) : 750;
 
-  const isGoldenFishStory = Boolean(fisherman || goldenFish || wife || king || scene.fishingNet || scene.goldCoins || scene.hut || scene.palace);
-  const isGoldenHenStory = !isGoldenFishStory && Boolean(farmer || merchant || hen || scene.coop || scene.goldenEgg);
-  const isShepherdStory = !isGoldenFishStory && !isGoldenHenStory && Boolean(shepherd || wolf || sheepList || villagers);
+  const elder = scene.elder;
+  const orphan = scene.orphan;
+  const elderX = elder ? interpolate(frame, [0, dur], [elder.x, elder.toX ?? elder.x]) : 360;
+  const orphanX = orphan ? interpolate(frame, [0, dur], [orphan.x, orphan.toX ?? orphan.x]) : 720;
+
+  const isStoneHeartStory = Boolean(elder || orphan || scene.medicineLedger || scene.workshop);
+  const isGoldenFishStory = !isStoneHeartStory && Boolean(fisherman || goldenFish || wife || king || scene.fishingNet || scene.goldCoins || scene.hut || scene.palace);
+  const isGoldenHenStory = !isStoneHeartStory && !isGoldenFishStory && Boolean(farmer || merchant || hen || scene.coop || scene.goldenEgg);
+  const isShepherdStory = !isStoneHeartStory && !isGoldenFishStory && !isGoldenHenStory && Boolean(shepherd || wolf || sheepList || villagers);
   const isTurtleScorpionScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && Boolean(rTurtle || scorp || rHunter);
   const isParrotMynaScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && Boolean(parrot || myna || scene.tree);
   const isFoxScene = !isGoldenFishStory && !isGoldenHenStory && !isShepherdStory && !isTurtleScorpionScene && !isParrotMynaScene && Boolean(fox || scene.hunter || scene.bush || scene.branch || scene.roti);
@@ -286,7 +304,35 @@ const StoryScene: React.FC<{
         storm={Boolean(scene.storm)}
         suspense={scene.suspense || 0}
       >
-        {isGoldenFishStory ? (
+        {isStoneHeartStory ? (
+          <>
+            {scene.workshop ? <WorkshopProp x={540} y={1350} scale={1.1} /> : null}
+            {scene.medicineLedger ? <MedicineLedgerProp x={scene.medicineLedger.x} y={scene.medicineLedger.y} scale={1.1} /> : null}
+            {orphan ? (
+              <OrphanPuppet
+                x={orphanX}
+                y={orphan.y}
+                flip={orphan.flip ?? false}
+                state={orphan.state as OrphanState}
+              />
+            ) : null}
+            {elder ? (
+              <ElderPuppet
+                x={elderX}
+                y={elder.y}
+                flip={elder.flip ?? false}
+                state={elder.state as ElderState}
+              />
+            ) : null}
+            {villagers ? (
+              <VillagersGroup
+                x={villagersX}
+                y={villagers.y}
+                state={villagers.state as VillagersState}
+              />
+            ) : null}
+          </>
+        ) : isGoldenFishStory ? (
           <>
             {scene.hut ? <FishermanHut x={230} y={1350} /> : null}
             {scene.palace ? <PalaceProp x={540} y={1300} scale={1.05} /> : null}

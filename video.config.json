@@ -1,16 +1,16 @@
 {
   "meta": {
-    "title": "सुनहरी मछली की कहानी",
+    "title": "सच्चा पत्थर दिल",
     "brandHandle": "@OPG",
-    "moralHeading": "कहानी की सीख:",
-    "moralText": "कभी-कभी अच्छे इरादे भी गलत फैसलों में बदल जाते हैं।",
+    "moralHeading": "सच्ची इंसानियत:",
+    "moralText": "कठोर चेहरे के पीछे कभी-कभी सबसे नर्म दिल छिपा होता है।",
     "fps": 30,
     "width": 1080,
     "height": 1920
   },
   "theme": {
     "accentColor": "#F59E0B",
-    "secondaryColor": "#0284C7",
+    "secondaryColor": "#2DD4BF",
     "captionHighlightColor": "#FDE047"
   },
   "voice": {
@@ -21,118 +21,101 @@
   },
   "scenes": [
     {
-      "id": "gf1",
-      "title": "गलतफहमी",
-      "mood": "tense",
-      "camera": "fisherman-closeup",
-      "suspense": 0.75,
+      "id": "sh1",
+      "title": "गुप्त आँसू",
+      "mood": "night",
+      "camera": "elder-closeup",
+      "suspense": 0.8,
       "rate": "-6%",
       "pitch": "-3Hz",
-      "hut": true,
-      "wife": { "x": 680, "toX": 680, "y": 1360, "state": "demanding", "flip": true },
-      "fisherman": { "x": 340, "toX": 340, "y": 1360, "state": "sad" },
-      "narration": "जिस औरत को सब लालची समझते थे… असल में वो अपने पूरे गाँव को बचाना चाहती थी!"
+      "elder": { "x": 380, "toX": 380, "y": 1360, "state": "crying" },
+      "narration": "जिसे पूरा गाँव पत्थर दिल और कठोर समझता था… वो हर रात अँधेरे में चुपके से रोता था!"
     },
     {
-      "id": "gf2",
-      "title": "सुनहरी मछली",
-      "mood": "sunny",
-      "showRiver": true,
-      "camera": "fish-closeup",
+      "id": "sh2",
+      "title": "लोहार की दुकान",
+      "mood": "golden",
+      "camera": "wide-zoom-in",
       "rate": "+0%",
       "pitch": "+1Hz",
-      "fisherman": { "x": 340, "toX": 360, "y": 1360, "state": "surprised" },
-      "goldenFish": { "x": 720, "toX": 720, "y": 1440, "state": "swimming" },
-      "fishingNet": { "x": 660, "y": 1430 },
-      "narration": "एक गरीब मछुआरे को समुद्र में एक सुनहरी मछली मिली। मछली ने बदले में उसकी हर इच्छा पूरी करने का वादा किया।"
+      "workshop": true,
+      "elder": { "x": 360, "toX": 380, "y": 1350, "state": "working" },
+      "narration": "गाँव का बुज़ुर्ग लोहार हर किसी से काम का पूरा पैसा लेता था, चाहे कोई कितना भी लाचार क्यों न हो।"
     },
     {
-      "id": "gf3",
-      "title": "मछली को आज़ादी",
-      "mood": "golden",
-      "showRiver": true,
-      "camera": "wide-zoom-in",
-      "rate": "-2%",
-      "pitch": "+0Hz",
-      "fisherman": { "x": 420, "toX": 450, "y": 1360, "state": "releasing" },
-      "goldenFish": { "x": 700, "toX": 750, "y": 1440, "state": "swimming" },
-      "narration": "मछुआरे ने उसे छोड़ दिया और घर जाकर अपनी पत्नी को सब बताया।"
-    },
-    {
-      "id": "gf4",
-      "title": "बढ़ती इच्छाएँ",
-      "mood": "golden",
-      "camera": "wide-zoom-in",
-      "rate": "-2%",
-      "pitch": "+1Hz",
-      "palace": true,
-      "wife": { "x": 680, "toX": 680, "y": 1340, "state": "queen", "flip": true },
-      "fisherman": { "x": 340, "toX": 340, "y": 1360, "state": "questioning" },
-      "narration": "पत्नी ने सबसे पहले बड़ा घर माँगा। फिर महल… और फिर पूरे राज्य की रानी बनने की इच्छा जताई।"
-    },
-    {
-      "id": "gf5",
-      "title": "पति का शक",
+      "id": "sh3",
+      "title": "लाचार बच्चा",
       "mood": "tense",
-      "camera": "fisherman-closeup",
-      "suspense": 0.5,
-      "rate": "-4%",
-      "pitch": "-2Hz",
-      "hut": true,
-      "wife": { "x": 680, "toX": 680, "y": 1360, "state": "demanding", "flip": true },
-      "fisherman": { "x": 340, "toX": 340, "y": 1360, "state": "questioning" },
-      "narration": "मछुआरे को लगा कि उसकी पत्नी का लालच कभी खत्म नहीं होगा।"
-    },
-    {
-      "id": "gf6",
-      "title": "अनदेखा सच",
-      "mood": "tense",
-      "camera": "suspense-reveal",
-      "suspense": 0.75,
-      "rate": "-6%",
-      "pitch": "-4Hz",
-      "wife": { "x": 380, "toX": 380, "y": 1360, "state": "emotional" },
-      "narration": "लेकिन उसे एक बात नहीं पता थी…"
-    },
-    {
-      "id": "gf7",
-      "title": "राजा का अत्याचार",
-      "mood": "drought",
-      "camera": "crowd-pan",
-      "suspense": 0.65,
+      "camera": "villagers-run",
+      "suspense": 0.55,
       "rate": "-3%",
       "pitch": "-2Hz",
-      "king": { "x": 760, "toX": 720, "y": 1350, "state": "commanding", "flip": true },
-      "wife": { "x": 320, "toX": 320, "y": 1360, "state": "emotional" },
-      "narration": "उनके गाँव का राजा गरीब लोगों के घर छीन रहा था। और उसकी पत्नी चाहती थी कि इतनी ताकत मिले कि कोई भी उनके गाँववालों को बेघर न कर सके।"
+      "elder": { "x": 280, "toX": 280, "y": 1350, "state": "stern" },
+      "orphan": { "x": 620, "toX": 620, "y": 1380, "state": "sad" },
+      "villagers": { "x": 820, "toX": 780, "y": 1360, "state": "angry" },
+      "narration": "जब एक अनाथ बच्चे ने इलाज के लिए मदद माँगी, तो उसने साफ़ मना कर दिया। सबने कहा— इसमें रत्ती भर दया नहीं है।"
     },
     {
-      "id": "gf8",
-      "title": "मछली का गायब होना",
-      "mood": "storm",
-      "showRiver": true,
-      "camera": "fish-closeup",
+      "id": "sh4",
+      "title": "रात का सन्नाटा",
+      "mood": "night",
+      "camera": "suspense-reveal",
+      "suspense": 0.8,
+      "rate": "-6%",
+      "pitch": "-4Hz",
+      "workshop": true,
+      "elder": { "x": 360, "toX": 360, "y": 1350, "state": "stern" },
+      "narration": "लेकिन किसी को नहीं पता था कि हर रात दुकान बंद होने के बाद उस कमरे में क्या होता था…"
+    },
+    {
+      "id": "sh5",
+      "title": "गुप्त बहीखाता",
+      "mood": "night",
+      "camera": "elder-closeup",
       "suspense": 0.85,
-      "rate": "-5%",
+      "rate": "-6%",
       "pitch": "-3Hz",
-      "fisherman": { "x": 340, "toX": 340, "y": 1360, "state": "shocked" },
-      "goldenFish": { "x": 720, "toX": 780, "y": 1440, "state": "disappearing" },
-      "narration": "लेकिन जब उसने आखिरी इच्छा माँगी… तो सुनहरी मछली अचानक गायब हो गई।"
+      "workshop": true,
+      "medicineLedger": { "x": 540, "y": 1380 },
+      "elder": { "x": 360, "toX": 360, "y": 1350, "state": "crying" },
+      "narration": "जैसे ही रात होती, वो अपनी गुप्त डायरी निकालता और बिलों के पैसे गिनते हुए फफक-फफक कर रो पड़ता।"
     },
     {
-      "id": "gf9",
-      "title": "पुरानी झोपड़ी",
+      "id": "sh6",
+      "title": "अस्पताल की रसीद",
       "mood": "dawn",
       "camera": "wide-zoom-in",
-      "rate": "-2%",
-      "pitch": "-1Hz",
-      "hut": true,
-      "wife": { "x": 660, "toX": 660, "y": 1360, "state": "poor", "flip": true },
-      "fisherman": { "x": 340, "toX": 340, "y": 1360, "state": "sad" },
-      "narration": "अगली सुबह मछुआरा और उसकी पत्नी फिर अपनी पुरानी झोपड़ी में थे।"
+      "rate": "+1%",
+      "pitch": "+1Hz",
+      "orphan": { "x": 380, "toX": 420, "y": 1380, "state": "healed" },
+      "medicineLedger": { "x": 680, "y": 1390 },
+      "bubble": { "text": "सारे पैसे जमा हैं!", "x": 540, "y": 1050 },
+      "narration": "अगली सुबह अस्पताल के डॉक्टर ने बच्चे को बताया कि उसकी महँगी दवाई के सारे पैसे पहले ही जमा हो चुके हैं।"
     },
     {
-      "id": "gf10",
+      "id": "sh7",
+      "title": "सच का खुलासा",
+      "mood": "golden",
+      "camera": "crowd-pan",
+      "rate": "+0%",
+      "pitch": "+0Hz",
+      "villagers": { "x": 680, "toX": 620, "y": 1360, "state": "realizing" },
+      "orphan": { "x": 320, "toX": 320, "y": 1380, "state": "grateful" },
+      "narration": "जब लोगों ने रसीद पर दस्तखत देखे, तो सबके होश उड़ गए— वो दान उसी सख्त बुज़ुर्ग ने दिया था!"
+    },
+    {
+      "id": "sh8",
+      "title": "महान त्याग",
+      "mood": "golden",
+      "camera": "wide-zoom-out",
+      "rate": "-3%",
+      "pitch": "+1Hz",
+      "elder": { "x": 360, "toX": 360, "y": 1350, "state": "kind" },
+      "orphan": { "x": 660, "toX": 660, "y": 1380, "state": "grateful", "flip": true },
+      "narration": "वो सालों से खुद पर सख्ती का मुखौटा पहनकर गाँव के अनाथों और बीमारों का सारा इलाज चुपचाप करवा रहा था।"
+    },
+    {
+      "id": "sh9",
       "title": "सीख",
       "mood": "golden",
       "camera": "wide-zoom-out",
@@ -140,10 +123,9 @@
       "suspense": 0.7,
       "rate": "-5%",
       "pitch": "+1Hz",
-      "hut": true,
-      "wife": { "x": 660, "toX": 660, "y": 1360, "state": "poor", "flip": true },
-      "fisherman": { "x": 340, "toX": 340, "y": 1360, "state": "sad" },
-      "narration": "क्योंकि कभी-कभी अच्छे इरादे भी गलत फैसलों में बदल जाते हैं।"
+      "elder": { "x": 360, "toX": 360, "y": 1350, "state": "kind" },
+      "orphan": { "x": 660, "toX": 660, "y": 1380, "state": "grateful", "flip": true },
+      "narration": "क्योंकि कभी-कभी कठोर दिखने वाले चेहरे के पीछे सबसे नर्म और पवित्र दिल छिपा होता है।"
     }
   ]
 }
